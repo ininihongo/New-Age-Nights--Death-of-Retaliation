@@ -1,3 +1,4 @@
+import {COMMODITIES} from './rules.mjs';
 import {createRoadAlignment} from './road-alignment.mjs';
 import {weatherFrontForSlot} from './weather.mjs';
 export const SIDE=16, DAY=180, CURRENT_REALM_GEN=6;
@@ -2012,6 +2013,10 @@ export function annexWorld(host,source){
     const p=source.players?.[raw.driverRole];
     if(Number.isFinite(p?.bodyCartX)&&Number.isFinite(p?.bodyCartY)){v.x=p.bodyCartX+dx;v.y=p.bodyCartY+dy;}
     if(!Array.isArray(v.bodyIds)||v.bodyIds.length>3)throw Error('A handcart cargo list is invalid.');
+    if(v.cargo!=null&&(!v.cargo||Array.isArray(v.cargo)||typeof v.cargo!=='object'||
+        Object.entries(v.cargo).some(([item,n])=>!COMMODITIES.includes(item)||!Number.isSafeInteger(n)||n<1)||
+        Object.entries(v.cargo).reduce((sum,[item,n])=>sum+(item==='gold'?0:n),0)>300))
+     throw Error('A handcart item manifest is invalid.');
     v.bodyIds=idList(v.bodyIds.filter(key=>Object.hasOwn(source.drops??{},key)&&source.drops[key].cartId===k));
     delete v.driverRole;
    }

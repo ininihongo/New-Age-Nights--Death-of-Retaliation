@@ -23,6 +23,12 @@ if(mode==='test'){
  if(sum!==c.sha256)throw Error('Source archive checksum does not match.');
  execFileSync('unzip',['-q',zip,'-d',temp],{stdio:'inherit'});
  execFileSync(process.execPath,[join(app,'worker','local-host.mjs'),'--validate-release'],{cwd:app,stdio:'inherit',timeout:15000});
+ if(c.sequence>=97){
+  const dir=join(root,'on-going work','096-cargo-capacities');
+  for(const realm of [join(root,'docs','realms'),join(app,'public','realms')])
+   execFileSync(process.execPath,[join(dir,'test-cargo-capacity.mjs'),realm],{cwd:app,stdio:'inherit',timeout:20000});
+  execFileSync(process.execPath,[join(dir,'test-hosted-cargo.mjs'),app],{cwd:app,stdio:'inherit',timeout:45000});
+ }
  if(c.sequence>=96){
   const dir=join(root,'on-going work','095-recently-heard');
   for(const realm of [join(root,'docs','realms'),join(app,'public','realms')])

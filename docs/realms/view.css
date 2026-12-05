@@ -369,3 +369,7 @@ html[data-pad-nav="true"] .minimal-shell :is(dialog,#gameMenu,#lobby) :is(button
 .minimal-shell .heard-nearby li{padding:.35rem .45rem;border-bottom:1px solid #a68a5740;overflow-wrap:anywhere}
 .minimal-shell .heard-nearby li strong,.minimal-shell .heard-nearby li span{display:block}
 .minimal-shell .heard-nearby li strong{font-size:.82em;color:#dcc28e}
+
+.minimal-shell .cart-cargo{list-style:none;padding:0;margin:.3rem 0 .7rem;max-height:15rem;overflow:auto}
+.minimal-shell .cart-cargo li{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;padding:.28rem;border-bottom:1px solid #a68a5740}
+.minimal-shell .cart-cargo li strong{flex:1;min-width:7rem}

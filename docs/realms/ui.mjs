@@ -1,7 +1,7 @@
 import {renderSpecialTree} from './special-panel.mjs';
 import {equippedSpecial} from './special-tree.mjs';
 import {civicRankLevel,isCivicCaptain} from './civic-ranks.mjs';
-import {enableRoyalRealms} from './sim.mjs';
+import {enableRoyalRealms,enableCargoLimits,PLAYER_CARGO,CART_CARGO,STOREHOUSE_CARGO,cargoWeight,playerCargo} from './sim.mjs';
 import {canReachWell,wellWaterStatus} from './sim.mjs';
 import {archiveSoloFall,exportSoloFall} from './dynasty-saves.mjs';
 import {installReleaseNotices} from './release-notices.mjs';
@@ -552,7 +552,7 @@ if(!OFFLINE)setInterval(fetchCatalog,180000);
 function begin(){
  impacts.reset(s.impactSerial??0);contactUntil=0;
  enableDirector(s,{combat:true});
- if(mode==='solo'){sealRealmAppearances(s);enableRoyalRealms(s);enableDynasty(s);s.localDialogue=true;s.director.radioMode='local';enableSlowerClock(s);enableLivingFrontier(s);enableOceanCycle(s);enableHostileFrontier(s);enableGoblinBands(s);enableSteadyWater(s,true,true,true,true,true);enableFullerWater(s);enableDoubledWater(s);enableRetribution(s);enableBountifulResources(s);reveal(s,me());}
+ if(mode==='solo'){sealRealmAppearances(s);enableRoyalRealms(s);enableDynasty(s);s.localDialogue=true;s.director.radioMode='local';enableSlowerClock(s);enableLivingFrontier(s);enableOceanCycle(s);enableHostileFrontier(s);enableGoblinBands(s);enableSteadyWater(s,true,true,true,true,true);enableFullerWater(s);enableDoubledWater(s);enableRetribution(s);enableBountifulResources(s);enableCargoLimits(s);reveal(s,me());}
  if(SELF&&mode==='solo')setTimeout(fetchCatalog,850);
  if(innerWidth<=720&&cam.f<.75)cam.f=.75;
  releaseTouchFacing();setTouchSprint(false);padOwnsCursor=false;padSprint=false;padCursorMode=false;padCursor=null;$('lobby').hidden=true;playLayout();interpolated.clear();history=[];arrival=0;averageArrival=SELF?90:145;worldPlayback.reset();travel.reset();combatPresentation.clear();inputClock=performance.now();clickPrediction=null;localPose={...me()};correction=null;strideX=strideY=0;lastVisualStride=null;pan=false;pointer=null;localAim=null;gatherPending=false;guardInputs.clear();guardKey=false;$('block').setAttribute('aria-pressed','false');
@@ -1300,7 +1300,18 @@ function hud(force=false){
  commands();
  if(force&&dialogContext)body();
 }
-function inventory(p){return renderRpgPack(p,dialogContext);}
+const cargoMeter=(used,max)=>'<p class="dim"><strong>'+used+' / '+max+' items</strong>'+(used>max?' · Over capacity. Remove items to make room.':'')+' · Gold uses no item space.</p>';
+function inventory(p){return (s.cargoCapacityVersion===1?cargoMeter(playerCargo(p),PLAYER_CARGO):'')+renderRpgPack(p,dialogContext);}
+function cartCargoPanel(c,p){
+ if(s.cargoCapacityVersion!==1)return '';
+ const row=(k,n,act)=>'<li><strong>'+esc(display(k))+' × '+n+'</strong> '+button(act==='cartStore'?'Load 1':'Take 1',{act,id:c.id,item:k,qty:1})+
+  (n>1?' '+button(act==='cartStore'?'Load stack':'Take stack',{act,id:c.id,item:k,qty:Math.min(n,500)}):'')+'</li>';
+ const section=(title,pack,act)=>{const rows=Object.entries(pack??{}).filter(([k,n])=>n>0&&COMMODITIES.includes(k));
+  return '<details'+((dialogContext?.cargoDetails?.[act]??(act==='cartTake'))?' open':'')+' data-cart-section="'+act+'"><summary>'+title+'</summary>'+
+   (rows.length?'<ul class="cart-cargo">'+rows.map(([k,n])=>row(k,n,act)).join('')+'</ul>':'<p class="dim">No items here.</p>')+'</details>';};
+ return '<h3>Handcart cargo</h3>'+cargoMeter(cargoWeight(c.cargo),CART_CARGO)+
+  section('In the cart',c.cargo,'cartTake')+section('Load from your pack ('+playerCargo(p)+' / '+PLAYER_CARGO+')',p.pack,'cartStore');
+}
 function realmSpellbook(p){
  const known=Object.entries(REALM_SPELLS).filter(([k])=>p.learnedSpells?.includes(k));
  const entries=known.map(([k,v])=>({id:k,icon:'rune',name:v.name,label:'Learned spell',tag:Math.round(v.mana*realmOption(s,'spellCost'))+' MP',
@@ -1313,10 +1324,11 @@ function realmSpellbook(p){
 }
 
 function storage(b){
+ const meter=b.type==='store'&&s.cargoCapacityVersion===1?cargoMeter(cargoWeight(b.stock),STOREHOUSE_CARGO):'';
  const p=me(),items=b.type==='bank'?['gold']:b.type==='smith'?Object.keys(b.stock):COMMODITIES.filter(k=>p.pack[k]||b.stock[k]);
  const permitted=canInteractProperty(s,p,b);
- if(!permitted&&b.type!=='smith')return '<p>Only players with Interaction permission may use these stores.</p>';
- return renderRpgDossier(items.map(k=>({id:k,name:display(k),icon:k==='gold'?'coin':'pack',label:'Stored goods',
+ if(!permitted&&b.type!=='smith')return meter+'<p>Only players with Interaction permission may use these stores.</p>';
+ return meter+renderRpgDossier(items.map(k=>({id:k,name:display(k),icon:k==='gold'?'coin':'pack',label:'Stored goods',
   tag:'×'+(b.stock[k]??0),info:[['In storage',b.stock[k]??0],['In your pack',p.pack[k]??0]],
   actions:[p.pack[k]&&permitted&&b.type!=='smith'?rpgButton('Deposit all','deposit',{id:b.id,item:k,qty:Math.min(500,p.pack[k])},true):'',
    b.stock[k]&&permitted?rpgButton('Withdraw one','withdraw',{id:b.id,item:k}):'',
@@ -1789,7 +1801,7 @@ function body(){
    '<p>Body spaces: '+bodies.length+'/3. Hitch the handcart and walk to pull it outdoors.</p>'+
    (canReachBodyCart(s,p,c)?'<p>'+button(p.bodyCart===c.id?'Unhitch cart':'Hitch cart',{act:'hitchBodyCart',id:context})+
     (held&&bodies.length<3?' '+button('Load carried body',{act:'loadBodyCart',id:context}):'')+'</p>'+
-    bodies.map(d=>'<article class="loot-card"><strong>'+esc(d.corpse.name)+'</strong>'+button('Unload at your feet',{act:'unloadBodyCart',id:context,body:d.id})+'</article>').join(''):
+    cartCargoPanel(c,p)+bodies.map(d=>'<article class="loot-card"><strong>'+esc(d.corpse.name)+'</strong>'+button('Unload at your feet',{act:'unloadBodyCart',id:context,body:d.id})+'</article>').join(''):
     '<p class="dim">Stand within reach of a handcart you are allowed to use.</p>');
  }
  if(which==='familyTree')out='<p class="dim">Follow parents and children across generations. A living heir can carry on your run after your death.</p>'+familyChart(p);
@@ -1949,6 +1961,8 @@ function body(){
  if(which==='gameOptions'&&dialogContext.ruleFilter)filterGameOptions();
 }
 $('body').addEventListener('toggle',e=>{
+ const cargo=e.target.dataset?.cartSection;
+ if(cargo&&dialogContext?.which==='bodyCart'&&e.target.isConnected)(dialogContext.cargoDetails??={})[cargo]=e.target.open;
  const member=e.target.dataset?.factionMember;
  if(member&&dialogContext?.which==='social'&&e.target.isConnected)(dialogContext.factionMemberTabs??={})[member]=e.target.open;
  const group=e.target.dataset?.familyGroup;
@@ -2172,6 +2186,13 @@ $('body').addEventListener('click',async e=>{
  }
  if(act==='goto'){action({action:'move',x:Number(a.x),y:Number(a.y)});$('dialog').close();pan=false;return;}
  if(act==='drawWell'){const here=dialogContext;if(await action({action:act,id:a.id})&&dialogContext===here)body();return;}
+ if(['cartStore','cartTake'].includes(act)){
+  const here=dialogContext,b=e.target.closest('button');
+  if(!b||b.disabled)return;b.disabled=true;
+  try{if(await action({action:act,id:a.id,item:a.item,qty:Number(a.qty)})&&dialogContext===here)body();}
+  finally{if(b.isConnected)b.disabled=false;}
+  return;
+ }
  if(['carryCorpse','dropCorpse','hitchBodyCart','loadBodyCart','unloadBodyCart'].includes(act)){
   const here=dialogContext;
   if(await action({action:act,id:a.id,body:a.body})&&dialogContext===here){

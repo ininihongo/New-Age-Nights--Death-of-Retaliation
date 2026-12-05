@@ -51,7 +51,7 @@ export function realmShopStock(s,p,id){
  return stock;
 }
 
-export function checkoutRealmShop(s,p,a,price){
+export function checkoutRealmShop(s,p,a,price,canFit=()=>true){
  const stock=realmShopStock(s,p,a.id);
  if(s.localDialogue&&['buy','sell'].some(side=>shopOwn(shopOwn(a.draft,side),'lockpick')!==undefined))
   return shopError('Lockpicks are sold at stocked market stalls, not this counter.');
@@ -60,6 +60,7 @@ export function checkoutRealmShop(s,p,a,price){
  const result=inspectRealmShop(stock,p.pack,a.draft,(k,side)=>price(s,k,side),a.quote);
  if(!result.ok)return result;
  const {order,bought,sold,net,packGold,shopGold}=result;
+ if(!canFit(bought-sold))return shopError('That basket would overfill your pack. Sell or store items first.');
  for(const side of shopSides)for(const [item,count] of Object.entries(order[side])){
   const origin=side==='buy'?stock:p.pack,destination=side==='buy'?p.pack:stock;
   shopSet(origin,item,shopCount(origin,item)-count);

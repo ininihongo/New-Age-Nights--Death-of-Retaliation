@@ -1,0 +1,964 @@
+--- a/docs/index.html
++++ b/docs/index.html
+@@ -25,7 +25,9 @@
+ <aside class="lobby-history" aria-labelledby="lobbyHistoryTitle">
+ <div class="lobby-history-heading"><p class="rpg-kicker">The realm evolves</p><h2 id="lobbyHistoryTitle">Recent changes</h2></div>
+ <div class="lobby-history-list" role="region" aria-label="Scrollable patch notes" tabindex="0">
+-<details class="lobby-patch" open><summary><span class="lobby-patch-version" aria-label="Preview 095">095</span><span>Recently Heard</span></summary>
++<details class="lobby-patch" open><summary><span class="lobby-patch-version" aria-label="Preview 096">096</span><span>Cargo and Carrying Limits</span></summary>
++<ul><li>Handcarts carry 300 item units in addition to three bodies. Interact with a cart to load or take items.</li><li>Packs hold 100 items and storehouses start at 1,000. Gold does not take item space.</li><li>Existing stock is preserved. Full storehouses leave excess deliveries in a recoverable pile.</li></ul></details>
++<details class="lobby-patch"><summary><span class="lobby-patch-version" aria-label="Preview 095">095</span><span>Recently Heard</span></summary>
+ <ul><li>Talk opens empty and discards unsent drafts on close.</li><li>Recently heard keeps the nearby speech you actually heard, even after the overhead bubble fades.</li><li>Nearby speech fades into symbols with distance. Moving closer while a bubble is active makes its words clearer.</li></ul></details>
+ <details class="lobby-patch"><summary><span class="lobby-patch-version" aria-label="Preview 094">094</span><span>Grass Clearing &amp; Terrain Work</span></summary>
+ <ul><li>Gathering the last fiber clears the clump. Partially cut grass still regrows.</li><li>Toggle Nearby terrain height in the Field Menu to see the construction-style labels without placing a building. Zoom in to read the labels.</li><li>Digging, filling, and pouring share a short cooldown. Flatten ground rounds the selected tile to the nearest tenth.</li></ul></details>
+--- a/docs/patch-history.json
++++ b/docs/patch-history.json
+@@ -1 +1 @@
+-{"version":95,"patches":[{"version":95,"title":"Recently Heard","bullets":["Talk opens empty and discards unsent drafts on close.","Recently heard keeps the nearby speech you actually heard, even after the overhead bubble fades.","Nearby speech fades into symbols with distance. Moving closer while a bubble is active makes its words clearer."]},{"version":94,"title":"Grass Clearing & Terrain Work","bullets":["Gathering the last fiber clears the clump. Partially cut grass still regrows.","Toggle Nearby terrain height in the Field Menu to see the construction-style labels without placing a building. Zoom in to read the labels.","Digging, filling, and pouring share a short cooldown. Flatten ground rounds the selected tile to the nearest tenth."]},{"version":93,"title":"Bed Rest, Body Drop & Fuller Water","bullets":["Walking, sprinting and queued multiplayer movement no longer wake or move a sleeping hero. Select Wake or press Escape to get up early.","Attack puts down a carried body instead of striking. Works with Space, combat clicks, mobile taps and the controller attack trigger. The menu button remains.","Double water volume in rivers, pools and oceans. Existing saves convert once; bucket yield and the tide line stay the same."]},{"version":92,"title":"Faction Permissions","bullets":["Faction owners can grant Building, Interaction and Jobs separately under Friends → Faction. Membership alone grants no access.","Authorized builders can cancel work or demolish empty buildings. Stored goods remain with the faction owner."]},{"version":91,"title":"Clear Construction","bullets":["Completed buildings and upgrades clear people and movable objects from the footprint before the new hitbox takes effect.","Use Field Menu → Unstuck to check whether your character can walk. It only moves a trapped character to a safe nearby space."]},{"version":90,"title":"Living Bonds & Hauling","bullets":["Use Interact beside another player for party, faction, friendship and marriage offers. Review invitations and friends from the Field Menu.","Carry remains by hand or use a handcart. Haulers bring harvested animals back to the Gatherer."]},{"version":89,"title":"Movable Interface","bullets":["Unlock the HUD and game menus with F8 or the Move interface button. Arrange panels with a mouse, touch, or a controller.","Each menu remembers its position in this browser. Lock the layout to play normally."]},{"version":88,"title":"River Intake Flow","bullets":["Nearby river water flows into a draw immediately when a gatherer, well, or player collects it. Existing dips even out faster without generating extra water."]},{"version":87,"title":"Deeper SPECIAL","bullets":["The seven SPECIAL trees now have 3, 5, 7 and 3 choices by tier: 126 upgrades in all.","Higher passive tiers generally grant stronger, more situational buffs. The last three choices in each tree are still major moves.","Previously learned perks and equipped moves are retained; the first signature move is still reachable at rank 20."]},{"version":86,"title":"SPECIAL Mastery","bullets":["All seven SPECIAL letters now have twelve unique upgrades split over four tiers. Every five ranks grants a sub-point to that letter.","Learn one upgrade per row to reveal the next. The first three rows grant small passive buffs; the last has three signature moves.","Equip up to three signature moves on the action bar. Existing characters keep their stats, saves, and original rank-4 moves."]},{"version":85,"title":"Feedback Pause","bullets":["In-game bug reports and recommendations are paused. Post bug reports on the game’s itch.io project page for now."]},{"version":84,"title":"Guarded Camps","bullets":["Orcs spread out on guard duty and patrol in pairs as their camp goes up. Once tents and storage are ready, patrols cover the camp perimeter.","Goblins start clearing when the party arrives and tackle new building plots together.","Natural bodies of water hold about 20% more water. Each bucket still draws the same amount."]},{"version":83,"title":"Bridge Routes","bullets":["NPCs favor bridge decks over wading when crossing water. They can still use underpasses and ford a crossing when needed.","Blue oozes can take the water route and swim at twice their base speed."]},{"version":82,"title":"Finer Water","bullets":["The same amount of water takes up half as much height. A vertical tile holds 80 units instead of 40.","Rivers keep their widened banks. Natural beds adjust to keep the shallows and main channel connected; ocean tides and bucket yields are unchanged."]},{"version":81,"title":"Captains and Crowns","bullets":["Settlement residents earn levels from life, work, and combat. Soldiers who reach level 10 become Captains and can lead regiments.","Regiments escort caravans, hunt nearby threats, and build guarded field camps. Kings muster every regiment before marching and wait for the siege line before ordering a charge.","Living heirs inherit a fallen king’s realm. A rival faction can take the lands and troops if there is no heir. Captured towns can be governed by Captains and advisors."]},{"version":80,"title":"Wider Rivers, Lower Water","bullets":["Each vertical tile now holds 40 units of water instead of 20. The same amount of water sits half as high.","Wider rivers gain shallow banks. Existing earthworks, structures and roads stay intact. Sea level and how much water you gather per draw are unchanged."]},{"version":79,"title":"Soft Riverbanks","bullets":["Riverbeds are about half as deep and ease into the shoreline.","Each air tile can hold 20 tenths of water instead of 10, so the same amount sits lower without losing water.","Water stays translucent and darkens with depth. Surface lines are gone, and the edges blend softly into the shore."]},{"version":78,"title":"Character Creation","bullets":["Create a hero before entering a new realm. Customize six appearance categories with a rotating model preview.","Base appearance and gender stay with each hero. Armor changes the outfit without replacing the character underneath.","Human residents use the same appearance options. Existing saves and transferred heroes continue without rebuilding a character."]},{"version":77,"title":"Deep Rivers and Clear Water","bullets":["Riverbeds now have deep centers and shallow shores under a shared, gently sloping water surface.","Water is smooth and translucent instead of diamond-patterned, and darkens naturally as the column gets deeper.","The signed host update also includes the existing 076 river-mouth repair and player feedback forms."]},{"version":76,"title":"Smooth, Faster Water","bullets":["Wave peaks glide between positions instead of stopping at each update.","Water flow and waves run twice as fast. Weather, tides and the world clock keep their previous pace.","Fixed river mouths drying into disconnected pools during normal flow.","Added Bug report and Recommendation forms under Menu → Feedback."]},{"version":75,"title":"Steady Water Flow","bullets":["Moving water takes another open outlet before reversing through its recent inlet.","Small staggered work batches spread out liquid updates while water levels still balance and flood spillways remain immediate."]},{"version":74,"title":"Quarter-Size Water Voxels","bullets":["Nearby 3D water now shows four diamond facets across each terrain tile, with no seams between tiles.","Fine detail fades out at a distance. Water depth, shoreline flow and existing saves are unchanged."]},{"version":73,"title":"Goblin Warbands","bullets":["Goblins roam on individual routes, close enough to regroup. They stay faster than Orcs, even in a mixed company.","Independent bands challenge smaller or evenly matched rivals. Wounded Goblins flee, and a band that suffers enough real losses can surrender and join the winner.","Goblin bands harass settlements and withdraw instead of claiming land. An Orc chieftain who settles can turn Goblin followers into a working camp crew."]},{"version":72,"title":"Downstream Spillways","bullets":["Once water clears a river bank, it can spill across a chain of lower tiles without stopping at shallow rims.","Water still has to rise high enough to cross real banks and dams. Spreading water does not add to the realm’s total supply."]},{"version":71,"title":"River Bank Overflow","bullets":["Built-up river water shares with neighboring water and terrain below its surface. A slightly higher riverbank no longer traps a stack that already stands above it.","Downstream current keeps flowing, but excess can spill sideways. Walls and high banks still hold. Existing pools continue to level out in the fog without losing water."]},{"version":70,"title":"Dynasties & Schools","bullets":["Ask your spouse to try for a child. If they agree, they walk to your shared bed. They are less likely to agree with each child already born.","Follow the family tree across generations. Everyone ages, and living descendants may inherit part of the fallen character's stats. With no heirs, the run ends and the world is archived.","Build schools. Children attend in the morning, return to their mothers after class, and take up a local profession at age 18. Older family can guide their choice. When the town bell rings, mothers bring children home."]},{"version":69,"title":"Heirs & Households","bullets":["Residents build favor through visits and gifts, can court, and can choose to marry. The player can earn favor with gifts and quests. Oozes remain genderless.","A full night in a shared private bed can bring a child at dawn. Children follow their mother, grow up, and are available as heirs while alive.","Major assaults ring the town bell. Mothers take children to shelter and fathers rally for temporary defense, then return to work. The regular watch still handles small incidents."]},{"version":68,"title":"Wells & River Currents","bullets":["Draw one bucket at a time. Each draw removes 0.1 from its tile, and the Field Guide shows the remaining supply.","Build an outdoor Well near connected fresh water. Gatherers prefer a working settlement well and fall back to surface sources if it dries up.","Rivers carry water downstream along their beds. Bed resistance slows shallow runoff, and visible currents follow the transferred water."]},{"version":67,"title":"Elite Hostiles","bullets":["Hostiles level through kills and survival to level 10. Health, damage, and movement scale gradually, capped at 1.5 times base.","Veteran Orcs can take charge of leaderless parties. Elites under a chief lead scouting and raiding regiments. Wild alphas have gold sparks and can recruit or fight rival packs of their own kind.","Click or tap a fallen hostile to loot its belongings. Harvest finite portions of Meat from hunted wildlife."]},{"version":66,"title":"Timber Camps","bullets":["At a new faction site, Goblins clear resources together before raising the wooden claim flag. The Orcs remain the fighting force.","Goblin settlements build tents and basic wooden structures, assign jobs and claim open tents as they grow. They do not build stone structures or upgrade housing.","If founding fails, the warband packs up and resumes scouting instead of staying frozen at an empty camp."]},{"version":65,"title":"Mobile Control Clearance","bullets":["Sprint, Block, Use Target, and zoom sit higher in mobile fullscreen to give edge gestures more room.","The fullscreen buttons have full-size tap targets. The combat and zoom groups stay separate even when extra actions appear."]},{"version":64,"title":"Release Notices","bullets":["The game shows a five-second notice when it hears about an update. Open it to see your version and the newer patches.","Open Recent changes from the Field Menu any time without leaving your realm."]},{"version":63,"title":"Two-Finger Camera Drag","bullets":["Hold two fingers on the map briefly, then drag them together to move the camera without moving the hero.","Pinch or spread to zoom. Start walking to bring the camera back to your hero."]},{"version":62,"title":"Mobile Facing & Patch History","bullets":["On mobile, the hero faces the direction of travel. Attack in a different direction without changing where you are moving.","Browse recent patch notes beside the main menu. Open a preview to see what changed."]},{"version":61,"title":"Banner Reputation","bullets":["Smaller roaming Goblin and Orc bands without a chief can sometimes join a much larger chieftain without fighting.","Recruits walk to the new party. Rival chieftains still challenge each other."]},{"version":60,"title":"Goblin Morale","bullets":["Roaming Goblins can surrender to the nearby Orc chieftain after losing two bandmates in the same clash, even if they still outnumber the Orcs.","Only losses to that warband count toward this early surrender. Camp diplomacy and succession are unchanged."]},{"version":59,"title":"Lived-in Roads","bullets":["Road edges follow the ground and blend into the terrain in Classic and 3D views.","Town workers build handcarts, baskets, shelves, cooking gear and other props with supplies they haul from the local Storehouse."]},{"version":58,"title":"Controller, Mouse & Touch Handoff","bullets":["An idle connected controller no longer takes over placement.","Switch between a controller, mouse and touch without unplugging the controller."]},{"version":57,"title":"Browser Gamepad Controls","bullets":["Standard Xbox and PlayStation controllers can move, aim, sprint, fight, interact and place structures in compatible browsers.","Use a controller to navigate menus and enter text. See Field Guide → Controls for the bindings."]},{"version":56,"title":"Field Guide Handbook","bullets":["The Field Guide now has expandable chapters on survival, combat, quests, trade, settlements and controls.","Includes shortcuts to the Quest Journal, Town Ledger and detailed controls. Works offline once cached."]},{"version":55,"title":"Steady Sprint & Screenshots","bullets":["Late multiplayer updates no longer pull the hero backward while a valid sprint step is advancing.","Use the camera button for a HUD-free PNG. The owner can also save captures to the hosting PC."]},{"version":54,"title":"Camp to Citizen","bullets":["Release a companion near your own town to make them a resident instead of sending them home.","New residents take a free bed if available and can work even if housing is full."]},{"version":53,"title":"Touch Zoom","bullets":["Pinch in or spread two fingers to zoom the map in Classic and Orthographic 3D.","A finished pinch will not accidentally move or attack when one finger lifts first."]},{"version":52,"title":"Roaming Founders","bullets":["Distant terrain loads in small visual batches while the realm continues to simulate. The Field Guide opens after one second of steady hover.","Orc chieftains cast spells. Their traveling parties forage, and a chief with enough Goblin followers can found a defended camp."]},{"version":51,"title":"Field Guide","bullets":["Hover over items, creatures, structures, abilities or terrain for details. Build cards show costs and estimated work time.","Detailed scenery and dropped items stay visible from farther away in the hosted 3D views."]},{"version":50,"title":"Meadow Fiber & Chieftain Rivalries","bullets":["Harvest grass for fiber. Clumps regrow on dry ground but die after a prolonged flood. Roads stay clear.","Independent Orc and Goblin bands can fight over a chieftain. Survivors can yield, or a new Orc can take command."]},{"version":49,"title":"Battle Lines","bullets":["Melee fighters spread across the front instead of crowding one target. Bowmen form lines and coordinate shots.","Wounded fighters may withdraw to recover or seek healing from a nearby friendly mage."]},{"version":48,"title":"Watch and Banners","bullets":["Guards patrol in pairs and call for backup. Captains muster larger responses while some guards stay on patrol.","Towns build and recruit as supplies allow. Choose your faction color and name when placing your first flag.","New worlds have more room between settlements. Finished buildings can claim adjacent neutral land, including diagonals."]},{"version":47,"title":"Deep Groves and Warbands","bullets":["Forests are denser. Trees, bushes and mineral deposits vary in size and hold more resources.","Orcs are slower and tougher. Goblins are faster and gather in larger groups. Nearby allies can answer a rally call.","Reed raptors are weaker individually, but their packs can be larger."]}]}
++{"version":96,"patches":[{"version":96,"title":"Cargo and Carrying Limits","bullets":["Handcarts carry 300 item units in addition to three bodies. Interact with a cart to load or take items.","Packs hold 100 items and storehouses start at 1,000. Gold does not take item space.","Existing stock is preserved. Full storehouses leave excess deliveries in a recoverable pile."]},{"version":95,"title":"Recently Heard","bullets":["Talk opens empty and discards unsent drafts on close.","Recently heard keeps the nearby speech you actually heard, even after the overhead bubble fades.","Nearby speech fades into symbols with distance. Moving closer while a bubble is active makes its words clearer."]},{"version":94,"title":"Grass Clearing & Terrain Work","bullets":["Gathering the last fiber clears the clump. Partially cut grass still regrows.","Toggle Nearby terrain height in the Field Menu to see the construction-style labels without placing a building. Zoom in to read the labels.","Digging, filling, and pouring share a short cooldown. Flatten ground rounds the selected tile to the nearest tenth."]},{"version":93,"title":"Bed Rest, Body Drop & Fuller Water","bullets":["Walking, sprinting and queued multiplayer movement no longer wake or move a sleeping hero. Select Wake or press Escape to get up early.","Attack puts down a carried body instead of striking. Works with Space, combat clicks, mobile taps and the controller attack trigger. The menu button remains.","Double water volume in rivers, pools and oceans. Existing saves convert once; bucket yield and the tide line stay the same."]},{"version":92,"title":"Faction Permissions","bullets":["Faction owners can grant Building, Interaction and Jobs separately under Friends → Faction. Membership alone grants no access.","Authorized builders can cancel work or demolish empty buildings. Stored goods remain with the faction owner."]},{"version":91,"title":"Clear Construction","bullets":["Completed buildings and upgrades clear people and movable objects from the footprint before the new hitbox takes effect.","Use Field Menu → Unstuck to check whether your character can walk. It only moves a trapped character to a safe nearby space."]},{"version":90,"title":"Living Bonds & Hauling","bullets":["Use Interact beside another player for party, faction, friendship and marriage offers. Review invitations and friends from the Field Menu.","Carry remains by hand or use a handcart. Haulers bring harvested animals back to the Gatherer."]},{"version":89,"title":"Movable Interface","bullets":["Unlock the HUD and game menus with F8 or the Move interface button. Arrange panels with a mouse, touch, or a controller.","Each menu remembers its position in this browser. Lock the layout to play normally."]},{"version":88,"title":"River Intake Flow","bullets":["Nearby river water flows into a draw immediately when a gatherer, well, or player collects it. Existing dips even out faster without generating extra water."]},{"version":87,"title":"Deeper SPECIAL","bullets":["The seven SPECIAL trees now have 3, 5, 7 and 3 choices by tier: 126 upgrades in all.","Higher passive tiers generally grant stronger, more situational buffs. The last three choices in each tree are still major moves.","Previously learned perks and equipped moves are retained; the first signature move is still reachable at rank 20."]},{"version":86,"title":"SPECIAL Mastery","bullets":["All seven SPECIAL letters now have twelve unique upgrades split over four tiers. Every five ranks grants a sub-point to that letter.","Learn one upgrade per row to reveal the next. The first three rows grant small passive buffs; the last has three signature moves.","Equip up to three signature moves on the action bar. Existing characters keep their stats, saves, and original rank-4 moves."]},{"version":85,"title":"Feedback Pause","bullets":["In-game bug reports and recommendations are paused. Post bug reports on the game’s itch.io project page for now."]},{"version":84,"title":"Guarded Camps","bullets":["Orcs spread out on guard duty and patrol in pairs as their camp goes up. Once tents and storage are ready, patrols cover the camp perimeter.","Goblins start clearing when the party arrives and tackle new building plots together.","Natural bodies of water hold about 20% more water. Each bucket still draws the same amount."]},{"version":83,"title":"Bridge Routes","bullets":["NPCs favor bridge decks over wading when crossing water. They can still use underpasses and ford a crossing when needed.","Blue oozes can take the water route and swim at twice their base speed."]},{"version":82,"title":"Finer Water","bullets":["The same amount of water takes up half as much height. A vertical tile holds 80 units instead of 40.","Rivers keep their widened banks. Natural beds adjust to keep the shallows and main channel connected; ocean tides and bucket yields are unchanged."]},{"version":81,"title":"Captains and Crowns","bullets":["Settlement residents earn levels from life, work, and combat. Soldiers who reach level 10 become Captains and can lead regiments.","Regiments escort caravans, hunt nearby threats, and build guarded field camps. Kings muster every regiment before marching and wait for the siege line before ordering a charge.","Living heirs inherit a fallen king’s realm. A rival faction can take the lands and troops if there is no heir. Captured towns can be governed by Captains and advisors."]},{"version":80,"title":"Wider Rivers, Lower Water","bullets":["Each vertical tile now holds 40 units of water instead of 20. The same amount of water sits half as high.","Wider rivers gain shallow banks. Existing earthworks, structures and roads stay intact. Sea level and how much water you gather per draw are unchanged."]},{"version":79,"title":"Soft Riverbanks","bullets":["Riverbeds are about half as deep and ease into the shoreline.","Each air tile can hold 20 tenths of water instead of 10, so the same amount sits lower without losing water.","Water stays translucent and darkens with depth. Surface lines are gone, and the edges blend softly into the shore."]},{"version":78,"title":"Character Creation","bullets":["Create a hero before entering a new realm. Customize six appearance categories with a rotating model preview.","Base appearance and gender stay with each hero. Armor changes the outfit without replacing the character underneath.","Human residents use the same appearance options. Existing saves and transferred heroes continue without rebuilding a character."]},{"version":77,"title":"Deep Rivers and Clear Water","bullets":["Riverbeds now have deep centers and shallow shores under a shared, gently sloping water surface.","Water is smooth and translucent instead of diamond-patterned, and darkens naturally as the column gets deeper.","The signed host update also includes the existing 076 river-mouth repair and player feedback forms."]},{"version":76,"title":"Smooth, Faster Water","bullets":["Wave peaks glide between positions instead of stopping at each update.","Water flow and waves run twice as fast. Weather, tides and the world clock keep their previous pace.","Fixed river mouths drying into disconnected pools during normal flow.","Added Bug report and Recommendation forms under Menu → Feedback."]},{"version":75,"title":"Steady Water Flow","bullets":["Moving water takes another open outlet before reversing through its recent inlet.","Small staggered work batches spread out liquid updates while water levels still balance and flood spillways remain immediate."]},{"version":74,"title":"Quarter-Size Water Voxels","bullets":["Nearby 3D water now shows four diamond facets across each terrain tile, with no seams between tiles.","Fine detail fades out at a distance. Water depth, shoreline flow and existing saves are unchanged."]},{"version":73,"title":"Goblin Warbands","bullets":["Goblins roam on individual routes, close enough to regroup. They stay faster than Orcs, even in a mixed company.","Independent bands challenge smaller or evenly matched rivals. Wounded Goblins flee, and a band that suffers enough real losses can surrender and join the winner.","Goblin bands harass settlements and withdraw instead of claiming land. An Orc chieftain who settles can turn Goblin followers into a working camp crew."]},{"version":72,"title":"Downstream Spillways","bullets":["Once water clears a river bank, it can spill across a chain of lower tiles without stopping at shallow rims.","Water still has to rise high enough to cross real banks and dams. Spreading water does not add to the realm’s total supply."]},{"version":71,"title":"River Bank Overflow","bullets":["Built-up river water shares with neighboring water and terrain below its surface. A slightly higher riverbank no longer traps a stack that already stands above it.","Downstream current keeps flowing, but excess can spill sideways. Walls and high banks still hold. Existing pools continue to level out in the fog without losing water."]},{"version":70,"title":"Dynasties & Schools","bullets":["Ask your spouse to try for a child. If they agree, they walk to your shared bed. They are less likely to agree with each child already born.","Follow the family tree across generations. Everyone ages, and living descendants may inherit part of the fallen character's stats. With no heirs, the run ends and the world is archived.","Build schools. Children attend in the morning, return to their mothers after class, and take up a local profession at age 18. Older family can guide their choice. When the town bell rings, mothers bring children home."]},{"version":69,"title":"Heirs & Households","bullets":["Residents build favor through visits and gifts, can court, and can choose to marry. The player can earn favor with gifts and quests. Oozes remain genderless.","A full night in a shared private bed can bring a child at dawn. Children follow their mother, grow up, and are available as heirs while alive.","Major assaults ring the town bell. Mothers take children to shelter and fathers rally for temporary defense, then return to work. The regular watch still handles small incidents."]},{"version":68,"title":"Wells & River Currents","bullets":["Draw one bucket at a time. Each draw removes 0.1 from its tile, and the Field Guide shows the remaining supply.","Build an outdoor Well near connected fresh water. Gatherers prefer a working settlement well and fall back to surface sources if it dries up.","Rivers carry water downstream along their beds. Bed resistance slows shallow runoff, and visible currents follow the transferred water."]},{"version":67,"title":"Elite Hostiles","bullets":["Hostiles level through kills and survival to level 10. Health, damage, and movement scale gradually, capped at 1.5 times base.","Veteran Orcs can take charge of leaderless parties. Elites under a chief lead scouting and raiding regiments. Wild alphas have gold sparks and can recruit or fight rival packs of their own kind.","Click or tap a fallen hostile to loot its belongings. Harvest finite portions of Meat from hunted wildlife."]},{"version":66,"title":"Timber Camps","bullets":["At a new faction site, Goblins clear resources together before raising the wooden claim flag. The Orcs remain the fighting force.","Goblin settlements build tents and basic wooden structures, assign jobs and claim open tents as they grow. They do not build stone structures or upgrade housing.","If founding fails, the warband packs up and resumes scouting instead of staying frozen at an empty camp."]},{"version":65,"title":"Mobile Control Clearance","bullets":["Sprint, Block, Use Target, and zoom sit higher in mobile fullscreen to give edge gestures more room.","The fullscreen buttons have full-size tap targets. The combat and zoom groups stay separate even when extra actions appear."]},{"version":64,"title":"Release Notices","bullets":["The game shows a five-second notice when it hears about an update. Open it to see your version and the newer patches.","Open Recent changes from the Field Menu any time without leaving your realm."]},{"version":63,"title":"Two-Finger Camera Drag","bullets":["Hold two fingers on the map briefly, then drag them together to move the camera without moving the hero.","Pinch or spread to zoom. Start walking to bring the camera back to your hero."]},{"version":62,"title":"Mobile Facing & Patch History","bullets":["On mobile, the hero faces the direction of travel. Attack in a different direction without changing where you are moving.","Browse recent patch notes beside the main menu. Open a preview to see what changed."]},{"version":61,"title":"Banner Reputation","bullets":["Smaller roaming Goblin and Orc bands without a chief can sometimes join a much larger chieftain without fighting.","Recruits walk to the new party. Rival chieftains still challenge each other."]},{"version":60,"title":"Goblin Morale","bullets":["Roaming Goblins can surrender to the nearby Orc chieftain after losing two bandmates in the same clash, even if they still outnumber the Orcs.","Only losses to that warband count toward this early surrender. Camp diplomacy and succession are unchanged."]},{"version":59,"title":"Lived-in Roads","bullets":["Road edges follow the ground and blend into the terrain in Classic and 3D views.","Town workers build handcarts, baskets, shelves, cooking gear and other props with supplies they haul from the local Storehouse."]},{"version":58,"title":"Controller, Mouse & Touch Handoff","bullets":["An idle connected controller no longer takes over placement.","Switch between a controller, mouse and touch without unplugging the controller."]},{"version":57,"title":"Browser Gamepad Controls","bullets":["Standard Xbox and PlayStation controllers can move, aim, sprint, fight, interact and place structures in compatible browsers.","Use a controller to navigate menus and enter text. See Field Guide → Controls for the bindings."]},{"version":56,"title":"Field Guide Handbook","bullets":["The Field Guide now has expandable chapters on survival, combat, quests, trade, settlements and controls.","Includes shortcuts to the Quest Journal, Town Ledger and detailed controls. Works offline once cached."]},{"version":55,"title":"Steady Sprint & Screenshots","bullets":["Late multiplayer updates no longer pull the hero backward while a valid sprint step is advancing.","Use the camera button for a HUD-free PNG. The owner can also save captures to the hosting PC."]},{"version":54,"title":"Camp to Citizen","bullets":["Release a companion near your own town to make them a resident instead of sending them home.","New residents take a free bed if available and can work even if housing is full."]},{"version":53,"title":"Touch Zoom","bullets":["Pinch in or spread two fingers to zoom the map in Classic and Orthographic 3D.","A finished pinch will not accidentally move or attack when one finger lifts first."]},{"version":52,"title":"Roaming Founders","bullets":["Distant terrain loads in small visual batches while the realm continues to simulate. The Field Guide opens after one second of steady hover.","Orc chieftains cast spells. Their traveling parties forage, and a chief with enough Goblin followers can found a defended camp."]},{"version":51,"title":"Field Guide","bullets":["Hover over items, creatures, structures, abilities or terrain for details. Build cards show costs and estimated work time.","Detailed scenery and dropped items stay visible from farther away in the hosted 3D views."]},{"version":50,"title":"Meadow Fiber & Chieftain Rivalries","bullets":["Harvest grass for fiber. Clumps regrow on dry ground but die after a prolonged flood. Roads stay clear.","Independent Orc and Goblin bands can fight over a chieftain. Survivors can yield, or a new Orc can take command."]},{"version":49,"title":"Battle Lines","bullets":["Melee fighters spread across the front instead of crowding one target. Bowmen form lines and coordinate shots.","Wounded fighters may withdraw to recover or seek healing from a nearby friendly mage."]},{"version":48,"title":"Watch and Banners","bullets":["Guards patrol in pairs and call for backup. Captains muster larger responses while some guards stay on patrol.","Towns build and recruit as supplies allow. Choose your faction color and name when placing your first flag.","New worlds have more room between settlements. Finished buildings can claim adjacent neutral land, including diagonals."]},{"version":47,"title":"Deep Groves and Warbands","bullets":["Forests are denser. Trees, bushes and mineral deposits vary in size and hold more resources.","Orcs are slower and tougher. Goblins are faster and gather in larger groups. Nearby allies can answer a rally call.","Reed raptors are weaker individually, but their packs can be larger."]}]}
+--- a/docs/realms/gear.mjs
++++ b/docs/realms/gear.mjs
+@@ -138,13 +138,15 @@
+ }
+ const gearBad=error=>({ok:false,message:error});
+ const gearGood=(message,xp=0)=>({ok:true,message,xp});
+-export function gearForgeAction(s,p,b,a){
++export function gearForgeAction(s,p,b,a,canFit=()=>true){
+  if(a.action==='gearPart'){
+   const part=gearOwn(GEAR_PARTS,a.part);if(!part)return gearBad('Choose a valid component.');
+   if(Object.keys(p.gearParts??{}).length>=GEAR_PART_LIMIT)return gearBad('Assemble some components before making more.');
+   const cost=a.material==='refined'?gearRefinedPartCost(a.part):part.cost;
+   if(!cost)return gearBad('That component has no refined-material recipe.');
+-  if(!gearPay(p,realmCost(s,cost,'gearCost')))return gearBad('Your pack lacks the materials for this component.');
++  const materials=realmCost(s,cost,'gearCost');
++  if(!canFit(1-Object.entries(materials).reduce((n,[k,q])=>n+(k==='gold'?0:q),0)))return gearBad('Make room in your pack first.');
++  if(!gearPay(p,materials))return gearBad('Your pack lacks the materials for this component.');
+   const rank=gearCraftRank(p,a.part),id=gearId(s);
+   const rarity=partRarity(rank,gearRoll(s,s.serial,a.part,612));
+   const entry=generateGearPart(a.part,rarity,gearRoll(s,s.serial,a.part,621),id);
+@@ -166,7 +168,9 @@
+  if(a.action==='gearRune'){
+   const rune=gearOwn(GEAR_RUNES,a.rune);if(!rune)return gearBad('Choose a rune to inscribe.');
+   if((p.gearRunes?.[a.rune]??0)>=40)return gearBad('You already have forty of this rune.');
+-  if(!gearPay(p,realmCost(s,rune.cost,'gearCost')))return gearBad('Your pack lacks the materials for this rune.');
++  const materials=realmCost(s,rune.cost,'gearCost');
++  if(!canFit(1-Object.entries(materials).reduce((n,[k,q])=>n+(k==='gold'?0:q),0)))return gearBad('Make room in your pack first.');
++  if(!gearPay(p,materials))return gearBad('Your pack lacks the materials for this rune.');
+   const runes=p.gearRunes??={};runes[a.rune]=(runes[a.rune]??0)+1;
+   return gearGood(rune.name+' inscribed.',4);
+  }
+--- a/docs/realms/shop.mjs
++++ b/docs/realms/shop.mjs
+@@ -51,7 +51,7 @@
+  return stock;
+ }
+ 
+-export function checkoutRealmShop(s,p,a,price){
++export function checkoutRealmShop(s,p,a,price,canFit=()=>true){
+  const stock=realmShopStock(s,p,a.id);
+  if(s.localDialogue&&['buy','sell'].some(side=>shopOwn(shopOwn(a.draft,side),'lockpick')!==undefined))
+   return shopError('Lockpicks are sold at stocked market stalls, not this counter.');
+@@ -60,6 +60,7 @@
+  const result=inspectRealmShop(stock,p.pack,a.draft,(k,side)=>price(s,k,side),a.quote);
+  if(!result.ok)return result;
+  const {order,bought,sold,net,packGold,shopGold}=result;
++ if(!canFit(bought-sold))return shopError('That basket would overfill your pack. Sell or store items first.');
+  for(const side of shopSides)for(const [item,count] of Object.entries(order[side])){
+   const origin=side==='buy'?stock:p.pack,destination=side==='buy'?p.pack:stock;
+   shopSet(origin,item,shopCount(origin,item)-count);
+--- a/docs/realms/sim.mjs
++++ b/docs/realms/sim.mjs
+@@ -47,6 +47,55 @@
+ const has=(o,need)=>things(need).every(([k,n])=>(o[k]??0)>=n);
+ function add(o,k,n){const next=(o[k]??0)+n;if(next>0)o[k]=next;else delete o[k];}
+ function shift(from,to,k,n){n=Math.min(from[k]??0,n);if(n>0){add(from,k,-n);add(to,k,n);}return n;}
++// Physical units share space; currency is kept in a separate purse.
++export const PLAYER_CARGO=100,CART_CARGO=PLAYER_CARGO*3,STOREHOUSE_CARGO=1000;
++export const cargoWeight=pack=>things(pack??{}).reduce((n,[k,q])=>n+(k==='gold'?0:q),0);
++export const playerCargo=p=>cargoWeight(p.pack)+Object.keys(p.gearItems??{}).length+Object.keys(p.gearParts??{}).length+count(p.gearRunes??{});
++export function enableCargoLimits(s){
++ if(s.cargoCapacityVersion===1)return false;
++ s.cargoCapacityVersion=1;return true;
++}
++const cappedCargo=s=>s.cargoCapacityVersion===1;
++const packRoom=(s,p,key)=>!cappedCargo(s)||key==='gold'?Infinity:Math.max(0,PLAYER_CARGO-playerCargo(p));
++const storeRoom=(s,b,key)=>!cappedCargo(s)||b.type!=='store'||key==='gold'?Infinity:Math.max(0,STOREHOUSE_CARGO-cargoWeight(b.stock));
++const packFull=()=>msg(false,'Your pack is full. Store or drop items before taking more.');
++// Reconcile stock that arrives through campaigns, couriers and old work orders.
++// Existing items are never removed to force a legacy save under its new limit.
++function cargoStoreSnapshot(s){
++ if(!cappedCargo(s))return null;
++ return new Map(Object.values(s.buildings).filter(b=>b.type==='store'&&b.stock).map(b=>[b.id,{...b.stock}]));
++}
++function cargoOverflowPile(s,at,bag,flag,label,qualities){
++ // If a flooded tile has no dry bank within reach, keep the overflow as
++ // recoverable cargo on the same tile rather than deleting paid goods.
++ const prior=Object.values(s.drops).find(q=>q.overflowFor===label&&!q.reserved&&q.flag===(flag??null)&&q.ownerRole===(at.role??undefined)&&
++  (q.inside??null)===(at.inside??null)&&distance(at,q)<2);
++ const d=prior??depositDrop(s,at,bag,flag,.35)??(s.drops[next(s,'d')]={id:'d'+s.serial,x:at.x,y:at.y,pack:{},flag:flag??null,reserved:null,
++  ...(at.role?{ownerRole:at.role}:{}),...(at.inside?{inside:at.inside,houseHeight:houseLevel(at)}:{})});
++ if(prior||!count(d.pack))for(const [k,n] of things(bag))add(d.pack,k,n);
++ d.overflowFor=label;
++ for(const [k] of things(bag))if(qualities?.[k])(d.qualities??={})[k]=Math.max(d.qualities?.[k]??0,qualities[k]);
++ return d;
++}
++function cargoSplit(pack,before,excess){
++ const bag={};
++ for(const [k,n] of things(pack)){
++  if(k==='gold'||!excess)continue;
++  const take=Math.min(Math.max(0,n-(before[k]??0)),excess);
++  if(take){add(pack,k,-take);bag[k]=take;excess-=take;}
++ }
++ return bag;
++}
++function cargoStoreFinish(s,before){
++ if(!before)return;
++ for(const b of Object.values(s.buildings)){
++  if(b.type!=='store'||!b.stock||b.hp<=0)continue;
++  const prior=before.get(b.id)??{},excess=cargoWeight(b.stock)-Math.max(STOREHOUSE_CARGO,cargoWeight(prior));
++  if(excess<=0)continue;
++  const bag=cargoSplit(b.stock,prior,excess);
++  if(count(bag))cargoOverflowPile(s,{...doorPoint(b)},bag,b.flag,b.id,b.qualities);
++ }
++}
+ function pay(o,cost){if(!has(o,cost))return false;for(const [k,n] of things(cost))add(o,k,-n);return true;}
+ const stash=(s,k)=>s.buildings[k]?.stock;
+ const next=(s,p)=>p+(++s.serial);
+@@ -1439,6 +1488,10 @@
+ }
+ function hauler(s,n,b,dt,isBank){
+  if(!isBank&&!count(n.pack)&&haulWildBody(s,n,b,dt))return;
++ if(!isBank&&!storeRoom(s,b,'goods')){
++  const stuck=s.drops[n.task?.drop];if(stuck?.reserved===n.id)stuck.reserved=null;
++  if(n.task?.kind==='haul')n.task=null;return;
++ }
+  const assigned=s.drops[n.task?.drop];
+  const eligible=d=>!d.corpse&&d.ownerRole==null&&!d.ownerPerson&&!d.unclaimed&&d.flag===b.flag&&(!d.reserved||d.reserved===n.id)&&(isBank?d.pack.gold>0:things(d.pack).some(([k])=>k!=='gold'));
+  if(count(n.pack)){
+@@ -2808,6 +2861,7 @@
+  }
+  return out;
+ }
++export function canReadCartCargo(s,p,c){return alive(p)&&!p.ghost&&!!c&&(!c.driverRole||c.driverRole===p.role)&&canTakeDrop(s,p,c);}
+ export function canReachBodyCart(s,p,c){
+  if(!alive(p)||p.ghost||p.inside||houseLevel(p)||!c||c.driverRole&&c.driverRole!==p.role)return false;
+  const at=bodyCartPose(c,c.driverRole?p:null);
+@@ -2828,6 +2882,25 @@
+  if(!canReachBodyCart(s,p,c))return msg(false,'Stand by a cart you are allowed to use.');
+  if(!c.bodyIds)c.bodyIds=[];
+  const parked=()=>(s.bodyCarts??={})[c.id]??=(c);
++ if(type==='cartStore'||type==='cartTake'){
++  if(!cappedCargo(s))return msg(false,'Item cargo is not enabled in this realm.');
++  const store=type==='cartStore',item=COMMODITIES.includes(a.item)?a.item:null;
++  if(!item)return msg(false,'Choose an item from the cart or your pack.');
++  const n=Number.isSafeInteger(a.qty)&&a.qty>0&&a.qty<=500?a.qty:1;
++  const live=parked(),cargo=live.cargo??={},from=store?p.pack:cargo,to=store?cargo:p.pack;
++  const space=store?(item==='gold'?Infinity:Math.max(0,CART_CARGO-cargoWeight(cargo))):packRoom(s,p,item);
++  if(!space)return store?msg(false,'The handcart is full.'):packFull();
++  const moved=shift(from,to,item,Math.min(space,n));
++  if(!moved)return msg(false,'None of that item is available to move.');
++  const qualities=live.cargoQualities??={},src=store?(p.quality??={}):qualities,dst=store?qualities:(p.quality??={});
++  if(src[item])dst[item]=Math.max(dst[item]??0,src[item]);
++  if(!from[item])delete src[item];
++  if(store){
++   if(!p.pack[item]&&p.weapon===item&&!gearEquippedItem(p,'weapon'))p.weapon=null;
++   if(!p.pack[item]&&p.armor===item&&!gearEquippedItem(p,'armor'))p.armor=null;
++  }
++  return msg(true,(store?'Loaded ':'Unloaded ')+moved+' '+display(item)+'.');
++ }
+  if(type==='hitchBodyCart'){
+   if(p.bodyCart===c.id){haltBodyCart(s,p);return msg(true,'Handcart set down.');}
+   if(p.bodyCart||p.bodyCarry)return msg(false,'Set your current load down first.');
+@@ -4838,6 +4911,7 @@
+ }
+ export function advanceRealm(s,seconds,active=[1,2],frameDriven=false,moves=null){
+  if(s.goblinBands===1)registerGoblinBandEvents(s,(kind,details)=>goblinBandJournal(s,kind,details));
++ const cargoBefore=cargoStoreSnapshot(s);
+  beginBuildingQueries(s);
+  try{
+  for(let left=Math.max(0,seconds);left>1e-6;){
+@@ -4913,7 +4987,7 @@
+   if(s.fx.length)s.fx=s.fx.filter(e=>e.t+1>s.time);
+   if(duels)battleFields.delete(s);
+  }
+- }finally{endBuildingQueries(s);battleFields.delete(s);}
++ }finally{cargoStoreFinish(s,cargoBefore);endBuildingQueries(s);battleFields.delete(s);}
+  return s;
+ }
+ const msg=(ok,message)=>({ok,message});
+@@ -5597,6 +5671,22 @@
+  delete p.bodyCarry;return msg(true,'Body placed at your feet.');
+ }
+ export function applyRealm(s,role,a){
++ if(!cappedCargo(s)||!s.players[role]||!a||typeof a!=='object')return applyRealmAction(s,role,a);
++ const p=s.players[role],before={...p.pack},used=playerCargo(p);
++ // Only actions that can change world stock need a complete census.
++ const stock=['dialogue','npcQuest','quest','industry','forge','market','cancel','party','visit','barter','shopCheckout'].includes(a.action)?cargoStoreSnapshot(s):null;
++ const result=applyRealmAction(s,role,a);
++ cargoStoreFinish(s,stock);
++ if(s.players[role]===p&&playerCargo(p)>Math.max(PLAYER_CARGO,used)){
++  const overflow=cargoSplit(p.pack,before,playerCargo(p)-Math.max(PLAYER_CARGO,used));
++  if(count(overflow)){
++   cargoOverflowPile(s,p,overflow,sector(s,p.x,p.y),'pack:'+p.id,p.quality);
++   if(result.ok)result.message=(result.message?result.message+' ':'')+'Your pack is full; excess was left in your belongings nearby.';
++  }
++ }
++ return result;
++}
++function applyRealmAction(s,role,a){
+  if(!a||typeof a!=='object'||!s.players[role])return msg(false,'Invalid action.');
+  const p=s.players[role],b=record(s.buildings,a.id),type=String(a.action??'');let err=null;
+  if(['socialOffer','socialReply','socialKick','socialLeave','socialFactionPermission'].includes(type))return socialAction(s,p,a,type);
+@@ -5621,6 +5711,7 @@
+  switch(type){
+  case 'drawWell':{
+   if(!canReachWell(s,p,b))return msg(false,'Stand beside an intact well, outdoors.');
++  if(!packRoom(s,p,'water'))return packFull();
+   if(!drawWell(s,p,b))return msg(false,'This well has run dry. It needs nearby freshwater to recharge.');
+   grant(s,p,2);eventPoint(s,'gather',p.x,p.y,b.x,b.y,null,'gather',true,'water');
+   return msg(true,'Drew one Water from the well.');
+@@ -5704,7 +5795,7 @@
+   }
+   break;
+  }
+- case 'earth':err=alterGround(s,p,a);if(!err&&a.mode==='flatten')dialogue=msg(true,'Ground rounded to '+groundHeight(s,Math.floor(a.x)+.5,Math.floor(a.y)+.5).toFixed(1)+'.');break;
++ case 'earth':if(['dig','collectMaterial'].includes(a.mode)&&!packRoom(s,p,'dirt'))return packFull();err=alterGround(s,p,a);if(!err&&a.mode==='flatten')dialogue=msg(true,'Ground rounded to '+groundHeight(s,Math.floor(a.x)+.5,Math.floor(a.y)+.5).toFixed(1)+'.');break;
+  case 'industry':{
+   if(a.mode!=='recover'&&!canUseFactionService(s,p,b))return msg(false,'This faction has not given you Interaction permission.');
+   const result=workshopAction(s,p,b,a);
+@@ -5752,6 +5843,7 @@
+   dialogue=msg(true,'Construction cancelled. Recover the reserved materials at the site.');break;
+  }
+  case 'gather':{
++  if(!packRoom(s,p,'wood'))return packFull();
+   const k=String(a.target),[x,y]=k.split(',').map(Number);
+   const kind=/^-?\d+,-?\d+$/.test(k)&&distance(p,{x:x+.5,y:y+.5})<=1.7?nodeAt(s,x,y):null;
+   err=houseLevel(p)?'Go downstairs to gather outdoor resources.':harvest(s,p,k,a.mode);
+@@ -5770,7 +5862,9 @@
+   const from=type==='withdraw'?b.stock:p.pack,to=type==='withdraw'?p.pack:b.stock;
+   const earmarked=b.type==='smith'&&owned?Object.entries(b.legacyOrders??{}).reduce((sum,[r,bag])=>sum+(Number(r)!==p.role?(bag[item]??0):0),0):0;
+   const available=owned?Math.max(0,freeAt(s,b,item)-earmarked):Math.min(yourOrder,b.stock[item]??0);
+-  const taken=shift(from,to,item,type==='withdraw'?Math.min(qty,available):qty);
++  const room=type==='withdraw'?packRoom(s,p,item):storeRoom(s,b,item);
++  if(!room)return type==='withdraw'?packFull():msg(false,'The storehouse is full.');
++  const taken=shift(from,to,item,Math.min(room,type==='withdraw'?Math.min(qty,available):qty));
+   if(!taken){err='None available here, or it is reserved for an order.';break;}
+   if(type==='withdraw'&&yourOrder){const bag=b.legacyOrders[p.role];add(bag,item,-Math.min(yourOrder,taken));if(!count(bag))delete b.legacyOrders[p.role];}
+   if(type==='withdraw'&&b.qualities[item])p.quality[item]=b.qualities[item];
+@@ -5786,12 +5880,13 @@
+   return msg(true,'Body carried. Press Attack to put it down, use the Field Menu, or bring it to a handcart.');
+  }
+  case 'dropCorpse':return dropHeldCorpse(s,p);
+- case 'hitchBodyCart':case 'loadBodyCart':case 'unloadBodyCart':
++ case 'hitchBodyCart':case 'loadBodyCart':case 'unloadBodyCart':case 'cartStore':case 'cartTake':
+   return looseBodyCart(s,p,a,type);
+  case 'corpseLoot':case 'harvestCorpse':{
+   const d=record(s.drops,a.id);
+   if(!canReachCorpse(s,p,d))return msg(false,'Stand within reach of the body on the same floor to scavenge.');
+   if(type==='harvestCorpse'){
++   if(!packRoom(s,p,'meat'))return packFull();
+    if(d.corpse.meat<=0)return msg(false,'There is no meat to harvest.');
+    d.corpse.meat--;add(p.pack,'meat',1);grant(s,p,2);
+    eventPoint(s,'gather',p.x,p.y,d.x,d.y,d,'gather',true,'foliage');removeSpentCorpse(s,d);
+@@ -5802,17 +5897,24 @@
+   if((!all&&!item)||!loot.some(([k])=>all||k===item))return msg(false,'That part of the inventory is already empty.');
+   let taken=0;
+   for(const [k,n] of loot)if(all||k===item){
+-   taken+=shift(d.pack,p.pack,k,all||stack?n:qty);
+-   if(d.qualities?.[k])p.quality[k]=Math.max(p.quality[k]??0,d.qualities[k]);
+-  }
+-  removeSpentCorpse(s,d);return msg(taken>0,taken>0?'Moved loot into your inventory.':'There is no loot left.');
++   const moved=shift(d.pack,p.pack,k,Math.min(packRoom(s,p,k),all||stack?n:qty));taken+=moved;
++   if(moved&&d.qualities?.[k])p.quality[k]=Math.max(p.quality[k]??0,d.qualities[k]);
++  }
++  removeSpentCorpse(s,d);return taken?msg(true,'Moved loot into your inventory.'):packFull();
+  }
+  case 'pickup':{
+   const d=record(s.drops,a.id);if(d?.corpse)return msg(false,'Open the body’s loot inventory first.');
+   if(!d||d.reserved||!canReachDrop(s,p,d)){err='Walk to an unreserved pile.';break;}
+   if(!canTakeDrop(s,p,d)){err='Those belongings are not yours to take.';break;}
+-  for(const [k,n] of things(d.pack)){shift(d.pack,p.pack,k,n);if(d.qualities?.[k])p.quality[k]=d.qualities[k];}
+-  delete s.drops[d.id];break;
++  let picked=0;
++  for(const [k,n] of things(d.pack)){
++   const moved=shift(d.pack,p.pack,k,Math.min(n,packRoom(s,p,k)));picked+=moved;
++   if(moved&&d.qualities?.[k])p.quality[k]=Math.max(p.quality[k]??0,d.qualities[k]);
++  }
++  if(!picked)return packFull();
++  if(!count(d.pack))delete s.drops[d.id];
++  else dialogue=msg(true,'Picked up '+picked+'; the rest stays here.');
++  break;
+  }
+  case 'drop':{
+   if(!houseLevel(p)&&wetPlacementTile(s,Math.floor(p.x+.27),Math.floor(p.y))){err='Move onto dry ground before dropping supplies.';break;}
+@@ -5848,7 +5950,8 @@
+   if(type==='gearCommission'&&!Object.values(s.people).some(n=>n.job===b.id&&n.hp>0&&n.settled)){
+    err='No smith is assigned here. You can still make components yourself.';break;
+   }
+-  const result=type==='gearCommission'?gearForgeCommission(s,p,b,a.kind):type==='gearClaim'?gearClaimOrder(p,b,a):gearForgeAction(s,p,b,a);
++  if(type==='gearClaim'&&!packRoom(s,p,'gear'))return packFull();
++  const result=type==='gearCommission'?gearForgeCommission(s,p,b,a.kind):type==='gearClaim'?gearClaimOrder(p,b,a):gearForgeAction(s,p,b,a,net=>net<=packRoom(s,p,'gear'));
+   if(!result.ok)err=result.message;
+   else {if(result.xp)grant(s,p,result.xp);dialogue=msg(true,result.message);}
+   break;
+@@ -5883,6 +5986,7 @@
+  case 'ballista':{
+   const g=record(s.ballistae,a.id);if(!g||g.role!==role||distance(g,p)>1.5){err='Stand beside your deployed ballista.';break;}
+   if(a.mode==='pack'){
++   if(!packRoom(s,p,'ballista'))return packFull();
+    if(g.gearItem)(p.gearItems??={})[g.gearItem.id]=g.gearItem;else add(p.pack,'ballista',1);
+    delete s.ballistae[g.id];
+   }else g.aim=!g.aim;
+@@ -5914,9 +6018,9 @@
+  }
+  case 'market-zone':
+  case 'marketZone':return defineMarketZone(s,p,a.flag,a.points,canBuildProperty);
+- case 'civicStallBuy':return buyCivicStall(s,p,a.id,a.item,civicApi);
+- case 'tavernBuy':return buyTavernServing(s,p,b,a.item,civicApi);
+- case 'civicSmithBuy':return buyCivicSmithGear(s,p,b,a.gear,civicApi);
++ case 'civicStallBuy':if(!packRoom(s,p,'goods'))return packFull();return buyCivicStall(s,p,a.id,a.item,civicApi);
++ case 'tavernBuy':if(!packRoom(s,p,'goods'))return packFull();return buyTavernServing(s,p,b,a.item,civicApi);
++ case 'civicSmithBuy':if(!packRoom(s,p,'gear'))return packFull();return buyCivicSmithGear(s,p,b,a.gear,civicApi);
+  case 'wall':err=planWall(s,p,a);break;
+  case 'market':
+   if(!near()||b.type!=='market'||!canInteractProperty(s,p,b))err='Visit your settlement market to dispatch a caravan.';
+@@ -5934,11 +6038,12 @@
+   if(!q||distance(p,q)>4){err='Walk into the settlement.';break;}
+   err=quest(s,p,touchSite(s,q),a);break;
+  }
+- case 'shopCheckout':return checkoutRealmShop(s,p,a,realmTradePrice);
++ case 'shopCheckout':return checkoutRealmShop(s,p,a,realmTradePrice,net=>net<=packRoom(s,p,'goods'));
+  case 'barter':{
+   if(item==='lockpick'&&s.localDialogue){err='Buy lockpicks from a stocked market stall.';break;}
+   const q=record(s.known,a.id);
+   if(!q||(s.directed?!(p.inside&&s.buildings[p.inside]?.type==='market'&&s.buildings[p.inside]?.flag===stewardData(s).towns[q.id]?.flag):distance(p,q)>4)||!item||item==='gold'){err='Visit the trading post.';break;}
++  if(a.mode==='buy'&&qty>packRoom(s,p,item))return packFull();
+   const buy=a.mode==='buy', from=buy?q.stock:p.pack,to=buy?p.pack:q.stock;
+   const rate=realmTradePrice(s,item,buy?'buy':'sell');
+   if(!has(from,{[item]:qty})||!has(to,{gold:rate*qty})){err='Not enough stock or gold.';break;}
+--- a/docs/realms/ui.mjs
++++ b/docs/realms/ui.mjs
+@@ -1,7 +1,7 @@
+ import {renderSpecialTree} from './special-panel.mjs';
+ import {equippedSpecial} from './special-tree.mjs';
+ import {civicRankLevel,isCivicCaptain} from './civic-ranks.mjs';
+-import {enableRoyalRealms} from './sim.mjs';
++import {enableRoyalRealms,enableCargoLimits,PLAYER_CARGO,CART_CARGO,STOREHOUSE_CARGO,cargoWeight,playerCargo} from './sim.mjs';
+ import {canReachWell,wellWaterStatus} from './sim.mjs';
+ import {archiveSoloFall,exportSoloFall} from './dynasty-saves.mjs';
+ import {installReleaseNotices} from './release-notices.mjs';
+@@ -552,7 +552,7 @@
+ function begin(){
+  impacts.reset(s.impactSerial??0);contactUntil=0;
+  enableDirector(s,{combat:true});
+- if(mode==='solo'){sealRealmAppearances(s);enableRoyalRealms(s);enableDynasty(s);s.localDialogue=true;s.director.radioMode='local';enableSlowerClock(s);enableLivingFrontier(s);enableOceanCycle(s);enableHostileFrontier(s);enableGoblinBands(s);enableSteadyWater(s,true,true,true,true,true);enableFullerWater(s);enableDoubledWater(s);enableRetribution(s);enableBountifulResources(s);reveal(s,me());}
++ if(mode==='solo'){sealRealmAppearances(s);enableRoyalRealms(s);enableDynasty(s);s.localDialogue=true;s.director.radioMode='local';enableSlowerClock(s);enableLivingFrontier(s);enableOceanCycle(s);enableHostileFrontier(s);enableGoblinBands(s);enableSteadyWater(s,true,true,true,true,true);enableFullerWater(s);enableDoubledWater(s);enableRetribution(s);enableBountifulResources(s);enableCargoLimits(s);reveal(s,me());}
+  if(SELF&&mode==='solo')setTimeout(fetchCatalog,850);
+  if(innerWidth<=720&&cam.f<.75)cam.f=.75;
+  releaseTouchFacing();setTouchSprint(false);padOwnsCursor=false;padSprint=false;padCursorMode=false;padCursor=null;$('lobby').hidden=true;playLayout();interpolated.clear();history=[];arrival=0;averageArrival=SELF?90:145;worldPlayback.reset();travel.reset();combatPresentation.clear();inputClock=performance.now();clickPrediction=null;localPose={...me()};correction=null;strideX=strideY=0;lastVisualStride=null;pan=false;pointer=null;localAim=null;gatherPending=false;guardInputs.clear();guardKey=false;$('block').setAttribute('aria-pressed','false');
+@@ -1300,7 +1300,18 @@
+  commands();
+  if(force&&dialogContext)body();
+ }
+-function inventory(p){return renderRpgPack(p,dialogContext);}
++const cargoMeter=(used,max)=>'<p class="dim"><strong>'+used+' / '+max+' items</strong>'+(used>max?' · Over capacity. Remove items to make room.':'')+' · Gold uses no item space.</p>';
++function inventory(p){return (s.cargoCapacityVersion===1?cargoMeter(playerCargo(p),PLAYER_CARGO):'')+renderRpgPack(p,dialogContext);}
++function cartCargoPanel(c,p){
++ if(s.cargoCapacityVersion!==1)return '';
++ const row=(k,n,act)=>'<li><strong>'+esc(display(k))+' × '+n+'</strong> '+button(act==='cartStore'?'Load 1':'Take 1',{act,id:c.id,item:k,qty:1})+
++  (n>1?' '+button(act==='cartStore'?'Load stack':'Take stack',{act,id:c.id,item:k,qty:Math.min(n,500)}):'')+'</li>';
++ const section=(title,pack,act)=>{const rows=Object.entries(pack??{}).filter(([k,n])=>n>0&&COMMODITIES.includes(k));
++  return '<details'+((dialogContext?.cargoDetails?.[act]??(act==='cartTake'))?' open':'')+' data-cart-section="'+act+'"><summary>'+title+'</summary>'+
++   (rows.length?'<ul class="cart-cargo">'+rows.map(([k,n])=>row(k,n,act)).join('')+'</ul>':'<p class="dim">No items here.</p>')+'</details>';};
++ return '<h3>Handcart cargo</h3>'+cargoMeter(cargoWeight(c.cargo),CART_CARGO)+
++  section('In the cart',c.cargo,'cartTake')+section('Load from your pack ('+playerCargo(p)+' / '+PLAYER_CARGO+')',p.pack,'cartStore');
++}
+ function realmSpellbook(p){
+  const known=Object.entries(REALM_SPELLS).filter(([k])=>p.learnedSpells?.includes(k));
+  const entries=known.map(([k,v])=>({id:k,icon:'rune',name:v.name,label:'Learned spell',tag:Math.round(v.mana*realmOption(s,'spellCost'))+' MP',
+@@ -1313,10 +1324,11 @@
+ }
+ 
+ function storage(b){
++ const meter=b.type==='store'&&s.cargoCapacityVersion===1?cargoMeter(cargoWeight(b.stock),STOREHOUSE_CARGO):'';
+  const p=me(),items=b.type==='bank'?['gold']:b.type==='smith'?Object.keys(b.stock):COMMODITIES.filter(k=>p.pack[k]||b.stock[k]);
+  const permitted=canInteractProperty(s,p,b);
+- if(!permitted&&b.type!=='smith')return '<p>Only players with Interaction permission may use these stores.</p>';
+- return renderRpgDossier(items.map(k=>({id:k,name:display(k),icon:k==='gold'?'coin':'pack',label:'Stored goods',
++ if(!permitted&&b.type!=='smith')return meter+'<p>Only players with Interaction permission may use these stores.</p>';
++ return meter+renderRpgDossier(items.map(k=>({id:k,name:display(k),icon:k==='gold'?'coin':'pack',label:'Stored goods',
+   tag:'×'+(b.stock[k]??0),info:[['In storage',b.stock[k]??0],['In your pack',p.pack[k]??0]],
+   actions:[p.pack[k]&&permitted&&b.type!=='smith'?rpgButton('Deposit all','deposit',{id:b.id,item:k,qty:Math.min(500,p.pack[k])},true):'',
+    b.stock[k]&&permitted?rpgButton('Withdraw one','withdraw',{id:b.id,item:k}):'',
+@@ -1789,7 +1801,7 @@
+    '<p>Body spaces: '+bodies.length+'/3. Hitch the handcart and walk to pull it outdoors.</p>'+
+    (canReachBodyCart(s,p,c)?'<p>'+button(p.bodyCart===c.id?'Unhitch cart':'Hitch cart',{act:'hitchBodyCart',id:context})+
+     (held&&bodies.length<3?' '+button('Load carried body',{act:'loadBodyCart',id:context}):'')+'</p>'+
+-    bodies.map(d=>'<article class="loot-card"><strong>'+esc(d.corpse.name)+'</strong>'+button('Unload at your feet',{act:'unloadBodyCart',id:context,body:d.id})+'</article>').join(''):
++    cartCargoPanel(c,p)+bodies.map(d=>'<article class="loot-card"><strong>'+esc(d.corpse.name)+'</strong>'+button('Unload at your feet',{act:'unloadBodyCart',id:context,body:d.id})+'</article>').join(''):
+     '<p class="dim">Stand within reach of a handcart you are allowed to use.</p>');
+  }
+  if(which==='familyTree')out='<p class="dim">Follow parents and children across generations. A living heir can carry on your run after your death.</p>'+familyChart(p);
+@@ -1949,6 +1961,8 @@
+  if(which==='gameOptions'&&dialogContext.ruleFilter)filterGameOptions();
+ }
+ $('body').addEventListener('toggle',e=>{
++ const cargo=e.target.dataset?.cartSection;
++ if(cargo&&dialogContext?.which==='bodyCart'&&e.target.isConnected)(dialogContext.cargoDetails??={})[cargo]=e.target.open;
+  const member=e.target.dataset?.factionMember;
+  if(member&&dialogContext?.which==='social'&&e.target.isConnected)(dialogContext.factionMemberTabs??={})[member]=e.target.open;
+  const group=e.target.dataset?.familyGroup;
+@@ -2172,6 +2186,13 @@
+  }
+  if(act==='goto'){action({action:'move',x:Number(a.x),y:Number(a.y)});$('dialog').close();pan=false;return;}
+  if(act==='drawWell'){const here=dialogContext;if(await action({action:act,id:a.id})&&dialogContext===here)body();return;}
++ if(['cartStore','cartTake'].includes(act)){
++  const here=dialogContext,b=e.target.closest('button');
++  if(!b||b.disabled)return;b.disabled=true;
++  try{if(await action({action:act,id:a.id,item:a.item,qty:Number(a.qty)})&&dialogContext===here)body();}
++  finally{if(b.isConnected)b.disabled=false;}
++  return;
++ }
+  if(['carryCorpse','dropCorpse','hitchBodyCart','loadBodyCart','unloadBodyCart'].includes(act)){
+   const here=dialogContext;
+   if(await action({action:act,id:a.id,body:a.body})&&dialogContext===here){
+--- a/docs/realms/view.css
++++ b/docs/realms/view.css
+@@ -369,3 +369,7 @@
+ .minimal-shell .heard-nearby li{padding:.35rem .45rem;border-bottom:1px solid #a68a5740;overflow-wrap:anywhere}
+ .minimal-shell .heard-nearby li strong,.minimal-shell .heard-nearby li span{display:block}
+ .minimal-shell .heard-nearby li strong{font-size:.82em;color:#dcc28e}
++
++.minimal-shell .cart-cargo{list-style:none;padding:0;margin:.3rem 0 .7rem;max-height:15rem;overflow:auto}
++.minimal-shell .cart-cargo li{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;padding:.28rem;border-bottom:1px solid #a68a5740}
++.minimal-shell .cart-cargo li strong{flex:1;min-width:7rem}
+--- a/docs/realms/world.mjs
++++ b/docs/realms/world.mjs
+@@ -1,3 +1,4 @@
++import {COMMODITIES} from './rules.mjs';
+ import {createRoadAlignment} from './road-alignment.mjs';
+ import {weatherFrontForSlot} from './weather.mjs';
+ export const SIDE=16, DAY=180, CURRENT_REALM_GEN=6;
+@@ -2012,6 +2013,10 @@
+     const p=source.players?.[raw.driverRole];
+     if(Number.isFinite(p?.bodyCartX)&&Number.isFinite(p?.bodyCartY)){v.x=p.bodyCartX+dx;v.y=p.bodyCartY+dy;}
+     if(!Array.isArray(v.bodyIds)||v.bodyIds.length>3)throw Error('A handcart cargo list is invalid.');
++    if(v.cargo!=null&&(!v.cargo||Array.isArray(v.cargo)||typeof v.cargo!=='object'||
++        Object.entries(v.cargo).some(([item,n])=>!COMMODITIES.includes(item)||!Number.isSafeInteger(n)||n<1)||
++        Object.entries(v.cargo).reduce((sum,[item,n])=>sum+(item==='gold'?0:n),0)>300))
++     throw Error('A handcart item manifest is invalid.');
+     v.bodyIds=idList(v.bodyIds.filter(key=>Object.hasOwn(source.drops??{},key)&&source.drops[key].cartId===k));
+     delete v.driverRole;
+    }
+--- a/docs/sw.js
++++ b/docs/sw.js
+@@ -1,6 +1,6 @@
+ /* Generated manifest includes SHA-256 of every file. Never mix builds. */
+-const CACHE="ef06a9561af02a62e10f";
+-const FILES=[["browser.mjs","4f820ce294e86bee36a22c28790a8105a33f9045ae13bcc026bf5c407a291f18"],["index.html","75d17f5d14fc0f89c76c8a0cd26d95c0657936ddf19f95ff0dc993e6bee67afe"],["realms/advisor.mjs","0a6d88a84b521e772bbe0c696db6f0487e14545809dfdf8efc18b1dc265a8d5e"],["realms/architecture.mjs","9b31007c53773ee9f474615c7a2cd4485c8e90861a708bb16c7ef4c2a2681b72"],["realms/assets3d.mjs","81548797d6d8001d9a25b279809381f8eee2a418ec691881d107478a028cca3a"],["realms/campaign.mjs","cbd10a015f6e5d4e93c84ed2c745ab0ccae0b6d3b3182e199144b24c6715ca49"],["realms/civic-economy.mjs","d65ede187af9bf50cf7ceac48c50e94093c5e1915808f7f5acde491c5bbc0360"],["realms/detail-water.mjs","d46ed5d314b214c670f59a7f43ef30fee6d7a58144bc0b3f83ebd003f02c9b00"],["realms/display.mjs","6f8833bb4c4f570abf01bbfb166c91a0ebf35d382f3a605cc3f75f325a6d5d44"],["realms/distance-fog.mjs","6782b1e15c51c2e47d52b6ec2aa6799f6b94d99b6e40730050d0b2962f7efb74"],["realms/gear-ui.mjs","285c6c03bbfd1d75356a02e4058fdd8ad6903ebe881ec45bafcb7f35b0b9f105"],["realms/gear.mjs","9c5b97255176aeaaa212e42378622e6be777fed271414229e76a84a42f18a3e1"],["realms/hud-ui.mjs","a56c11a6ebb2e0643be3b15fc9c96095b2da1043a6fff2de60fc84cdbec867d4"],["realms/hydrology.mjs","c3587265fe8527c1c6004f97c26c4b17600be12c6ece0e124b18611c83976460"],["realms/impact-audio.mjs","6ac6f15f5b652d8262841667d5f5af176115bcbc2a72e598dca967f408be7fee"],["realms/industry-ui.mjs","8a20ce999a5c54e28655785ab8c0ed27d7211b3486341bf624dc59b3c16a3008"],["realms/industry.mjs","e84ccf35564667fe2b51a898c7bad53e39be0dd7d49cffd4b925c2a29080744f"],["realms/march.mjs","32e781870e6af5321bd1c7d8a89649315fcb8f77c9600e308e1329355da33d8c"],["realms/motion.mjs","7faf5e18cfd6db6bacbc99dddb0841c8e0160e88dea14b71e5126193e8ef3035"],["realms/ocean-swell.mjs","03f8b4352d3a1b1ad8a45c9a9e8f9bcc48d5aa2f539ec77276777be26d321364"],["realms/party-ui.mjs","11470eb9b7512f16da685c3dd8304a917c5c3ad714392fd14ee1f44afb523757"],["realms/radio.mjs","1d57fdeb47f66e2db3c373e9976f0d389a64165753cd93d76903fef673a04eea"],["realms/render.mjs","f816420d661b4b0fe52bb8233e78752e52063c4be29c50b96911fe8b768f34a4"],["realms/render3d.mjs","b0cf21042deda9c0904c9ab2d0a33ec944e5f3c0fec7f6410a23e106c004f57c"],["realms/road-alignment.mjs","eddbd049949033666f32a2007146c8b5b64603788ccc2daf58ee60f592b1d65f"],["realms/rpg-menu.css","b77c6a9c2d6538a59cae18c060d35d086a98e4e442b512baf1660edeccab52ff"],["realms/rpg-menu.mjs","8fe90c5bf53009e539d612d42aa133d6eb7742dcae4c2f0faf5d793d2dba755f"],["realms/rules.mjs","eca502c578d4d1816de9cebbe408e80185d69c0620ce155d0635245057fd16db"],["realms/shop-ui.mjs","7b17c6f8c782de3719e1a5f8120cbad810371cae89b3cef1e58c7e058b554b23"],["realms/shop.mjs","796ee4d712f0f2f01407da40f0fdd26a2997c8e91a04619a0db625d4ceba2c07"],["realms/sim.mjs","9bff56fa2392e93194ffad1f80a23d0b84f76ab81beac706e38c15c85e29ae17"],["realms/speech.mjs","a2c7be05be0d7b1d05991114e35da0375d171c1566069093f7d989d011fbd24d"],["realms/terrain3d.mjs","9892926389f1cf311b880d8feafc7501dec1378f0abedf33584194f722a9346f"],["realms/touch.mjs","ea4135d353825b64e435e2010b740b6d847b9cc648a651063a9a06f6b1ca046e"],["realms/ui.mjs","27551d8f16625872091e478ef1f76278ff4dae97aa32fe98c91129012d875aad"],["realms/view.css","de340a3d60ecc1821c21250846d977573ce78d12f0339ca162b6197bc3739616"],["realms/voxels.mjs","83336a68372764d5bf7d9efb9a91bdfabe681d58e0519e48f6de78c149f0cbe5"],["realms/waves.mjs","0a18280b9fc2720a3bd030ceb23f8af3770e75b12fdbef62b4a07b0dc6b35859"],["realms/weather.mjs","18fc456eb1cde0a3f31bad3eba38c273b4fff6d06dec996f373594f0aeea815c"],["realms/wildlife.mjs","0c79e8124dcd7e38788118b4e95e6a39ad1731f1c75b0f31cea24ecf27644637"],["realms/world.mjs","6e37ec6a1aa91a715d6a2933820d26f8660de63731d32c74190ab2b8db019612"],["touch.css","92c3b8cccdb3b65094296081867f2c243bde516534d4a908b74552bcb2554c3b"],["realms/precipitation.mjs","d530b559198bd282ad139b5b2ddc9ef395fb68a9a0ebac085858de76736010e9"],["realms/factions.mjs","9f85f450b69a541529b3ae4a00fabac8525b0e3e508e4438a4bf0ae4a575ca87"],["realms/hover-card.mjs","3a500a7ac36d834060252f9c8a2588443ba7e0ae803e7b6b01e9684de482a0c3"],["realms/field-guide.mjs","afc8aa475d703260560287c923c563ebb47d4af938648747739574cea3baa5b0"],["realms/field-items.mjs","e63a3ddcdf33169db7ff3aaa4be23a9fcd58f937c650b70d8f1dc3a55e16e062"],["realms/field-buildings.mjs","17de0b8beca412a62a3a012c33e8497f12c8246bd96fa805f450efafb5d04804"],["realms/screenshot.mjs","70d64ad1a4a6a4f0478bd2cb812f8423455a94c578cea1b32b636fb8c8a340e1"],["realms/gameplay-guide.mjs","5f90e48648120acfba2a49cedf43ad38b9dcc914191d9aed4641b8e121519a4f"],["realms/gamepad.mjs","405f7ad203d9e67d012a142ccc61178714271f0b58fd0ce0c05fda7315c41ec8"],["realms/road-surfaces.mjs","cc3d809e3a7c1611d9ab372a870356e89f17e361f853c057f5e25774f3d98345"],["realms/release-notices.mjs","f12535927fe4059e61ac695611e24d2052f7257e6bf9c5ed82a66a79d424e1c2"],["patch-history.json","ff09b2d182fbcc6f65dc9066f8c21135c2f06688bd6e012c771f25b1fda3f1ec"],["realms/dynasty-saves.mjs","66666b1986db77e3f4b2e956c4ae177bb301cf7cbdb50835545ebdee423419b7"],["realms/appearance.mjs","352b8f1915785e6d0d28071ce63484e3e8faa947d551c9aae8dd37dc8391bac9"],["realms/character-create.mjs","abfa8e9207ff33f8958af5ed3a30fac624bc9962905e8e7fdd4e9024291334ce"],["realms/civic-ranks.mjs","8763fa5345e85d8ba9f01682d5d78cb5e0716e97450353bfcf460f5928d76b78"],["realms/royal-regiments.mjs","3435d8308336a9732e217c0cb225fe8251f9e120d9030ee0caf9d260bc533380"],["realms/royal-campaigns.mjs","e995fff61a0eb831eeb5ef9ef12490bfda17b2d9a1628510f61afe43744bc10e"],["realms/royal-succession.mjs","770dbf774a9055add5a3f3a65b89d20e3ac57902e5e56700f52b8f90a0ccfb55"],["realms/special-tree.mjs","3da9c1e4c115a5b8864db67f20089e8d2293dee213472265e94e203c6f4299e9"],["realms/special-panel.mjs","f9989af4dce92d034dc7b602ceb9afd625aaaa607793d75f5dc3fbb7bfe76861"],["realms/layout-editor.mjs","39612056fcf97bcd159948af2b9f585a6b2f00bf3b3e9bb24de7b778a0169a26"],["realms/social-ui.mjs","28d17801047af50f6f14623318be5dd788d0ff4c1f0a386f3dfede99c47d5009"]];
++const CACHE="9be0edac000da9c4ca4d";
++const FILES=[["browser.mjs","4f820ce294e86bee36a22c28790a8105a33f9045ae13bcc026bf5c407a291f18"],["index.html","1f106ed4cccad33c31d21b2f29c06e070e7480aa70dbc6fa8b7d2e4c5e0f168a"],["realms/advisor.mjs","0a6d88a84b521e772bbe0c696db6f0487e14545809dfdf8efc18b1dc265a8d5e"],["realms/architecture.mjs","9b31007c53773ee9f474615c7a2cd4485c8e90861a708bb16c7ef4c2a2681b72"],["realms/assets3d.mjs","81548797d6d8001d9a25b279809381f8eee2a418ec691881d107478a028cca3a"],["realms/campaign.mjs","cbd10a015f6e5d4e93c84ed2c745ab0ccae0b6d3b3182e199144b24c6715ca49"],["realms/civic-economy.mjs","d65ede187af9bf50cf7ceac48c50e94093c5e1915808f7f5acde491c5bbc0360"],["realms/detail-water.mjs","d46ed5d314b214c670f59a7f43ef30fee6d7a58144bc0b3f83ebd003f02c9b00"],["realms/display.mjs","6f8833bb4c4f570abf01bbfb166c91a0ebf35d382f3a605cc3f75f325a6d5d44"],["realms/distance-fog.mjs","6782b1e15c51c2e47d52b6ec2aa6799f6b94d99b6e40730050d0b2962f7efb74"],["realms/gear-ui.mjs","285c6c03bbfd1d75356a02e4058fdd8ad6903ebe881ec45bafcb7f35b0b9f105"],["realms/gear.mjs","f7fe0edab7e895100ba98c9fecb8e1e165ce7168328424b30144bce063dd5161"],["realms/hud-ui.mjs","a56c11a6ebb2e0643be3b15fc9c96095b2da1043a6fff2de60fc84cdbec867d4"],["realms/hydrology.mjs","c3587265fe8527c1c6004f97c26c4b17600be12c6ece0e124b18611c83976460"],["realms/impact-audio.mjs","6ac6f15f5b652d8262841667d5f5af176115bcbc2a72e598dca967f408be7fee"],["realms/industry-ui.mjs","8a20ce999a5c54e28655785ab8c0ed27d7211b3486341bf624dc59b3c16a3008"],["realms/industry.mjs","e84ccf35564667fe2b51a898c7bad53e39be0dd7d49cffd4b925c2a29080744f"],["realms/march.mjs","32e781870e6af5321bd1c7d8a89649315fcb8f77c9600e308e1329355da33d8c"],["realms/motion.mjs","7faf5e18cfd6db6bacbc99dddb0841c8e0160e88dea14b71e5126193e8ef3035"],["realms/ocean-swell.mjs","03f8b4352d3a1b1ad8a45c9a9e8f9bcc48d5aa2f539ec77276777be26d321364"],["realms/party-ui.mjs","11470eb9b7512f16da685c3dd8304a917c5c3ad714392fd14ee1f44afb523757"],["realms/radio.mjs","1d57fdeb47f66e2db3c373e9976f0d389a64165753cd93d76903fef673a04eea"],["realms/render.mjs","f816420d661b4b0fe52bb8233e78752e52063c4be29c50b96911fe8b768f34a4"],["realms/render3d.mjs","b0cf21042deda9c0904c9ab2d0a33ec944e5f3c0fec7f6410a23e106c004f57c"],["realms/road-alignment.mjs","eddbd049949033666f32a2007146c8b5b64603788ccc2daf58ee60f592b1d65f"],["realms/rpg-menu.css","b77c6a9c2d6538a59cae18c060d35d086a98e4e442b512baf1660edeccab52ff"],["realms/rpg-menu.mjs","8fe90c5bf53009e539d612d42aa133d6eb7742dcae4c2f0faf5d793d2dba755f"],["realms/rules.mjs","eca502c578d4d1816de9cebbe408e80185d69c0620ce155d0635245057fd16db"],["realms/shop-ui.mjs","7b17c6f8c782de3719e1a5f8120cbad810371cae89b3cef1e58c7e058b554b23"],["realms/shop.mjs","2619633e66f847e252d71f77b53e1065f9b0d3cc870f8491d01d97d2f1220870"],["realms/sim.mjs","768043456df8f9dc9e21d613b4beb02c7a52e9382a4459145a5ecca03f965dd3"],["realms/speech.mjs","a2c7be05be0d7b1d05991114e35da0375d171c1566069093f7d989d011fbd24d"],["realms/terrain3d.mjs","9892926389f1cf311b880d8feafc7501dec1378f0abedf33584194f722a9346f"],["realms/touch.mjs","ea4135d353825b64e435e2010b740b6d847b9cc648a651063a9a06f6b1ca046e"],["realms/ui.mjs","c7cfdf52a30bcba9e0a48ecc394ee2ba850d10454396d3e235e59520cf4c42b3"],["realms/view.css","18234b73c3af95510f5d32c7ad5da39913439c19a045ce48c968224e6b6c408d"],["realms/voxels.mjs","83336a68372764d5bf7d9efb9a91bdfabe681d58e0519e48f6de78c149f0cbe5"],["realms/waves.mjs","0a18280b9fc2720a3bd030ceb23f8af3770e75b12fdbef62b4a07b0dc6b35859"],["realms/weather.mjs","18fc456eb1cde0a3f31bad3eba38c273b4fff6d06dec996f373594f0aeea815c"],["realms/wildlife.mjs","0c79e8124dcd7e38788118b4e95e6a39ad1731f1c75b0f31cea24ecf27644637"],["realms/world.mjs","e00f556a3cf15b055146f98d10a5b0b9b7ba628192d0791ea9f62ada540e742d"],["touch.css","92c3b8cccdb3b65094296081867f2c243bde516534d4a908b74552bcb2554c3b"],["realms/precipitation.mjs","d530b559198bd282ad139b5b2ddc9ef395fb68a9a0ebac085858de76736010e9"],["realms/factions.mjs","9f85f450b69a541529b3ae4a00fabac8525b0e3e508e4438a4bf0ae4a575ca87"],["realms/hover-card.mjs","3a500a7ac36d834060252f9c8a2588443ba7e0ae803e7b6b01e9684de482a0c3"],["realms/field-guide.mjs","afc8aa475d703260560287c923c563ebb47d4af938648747739574cea3baa5b0"],["realms/field-items.mjs","e63a3ddcdf33169db7ff3aaa4be23a9fcd58f937c650b70d8f1dc3a55e16e062"],["realms/field-buildings.mjs","17de0b8beca412a62a3a012c33e8497f12c8246bd96fa805f450efafb5d04804"],["realms/screenshot.mjs","70d64ad1a4a6a4f0478bd2cb812f8423455a94c578cea1b32b636fb8c8a340e1"],["realms/gameplay-guide.mjs","5f90e48648120acfba2a49cedf43ad38b9dcc914191d9aed4641b8e121519a4f"],["realms/gamepad.mjs","405f7ad203d9e67d012a142ccc61178714271f0b58fd0ce0c05fda7315c41ec8"],["realms/road-surfaces.mjs","cc3d809e3a7c1611d9ab372a870356e89f17e361f853c057f5e25774f3d98345"],["realms/release-notices.mjs","f12535927fe4059e61ac695611e24d2052f7257e6bf9c5ed82a66a79d424e1c2"],["patch-history.json","a72c8bedef2bbeebbc1f82d5b1054fd2e32d731932f8526a3eb4845467af66a7"],["realms/dynasty-saves.mjs","66666b1986db77e3f4b2e956c4ae177bb301cf7cbdb50835545ebdee423419b7"],["realms/appearance.mjs","352b8f1915785e6d0d28071ce63484e3e8faa947d551c9aae8dd37dc8391bac9"],["realms/character-create.mjs","abfa8e9207ff33f8958af5ed3a30fac624bc9962905e8e7fdd4e9024291334ce"],["realms/civic-ranks.mjs","8763fa5345e85d8ba9f01682d5d78cb5e0716e97450353bfcf460f5928d76b78"],["realms/royal-regiments.mjs","3435d8308336a9732e217c0cb225fe8251f9e120d9030ee0caf9d260bc533380"],["realms/royal-campaigns.mjs","e995fff61a0eb831eeb5ef9ef12490bfda17b2d9a1628510f61afe43744bc10e"],["realms/royal-succession.mjs","770dbf774a9055add5a3f3a65b89d20e3ac57902e5e56700f52b8f90a0ccfb55"],["realms/special-tree.mjs","3da9c1e4c115a5b8864db67f20089e8d2293dee213472265e94e203c6f4299e9"],["realms/special-panel.mjs","f9989af4dce92d034dc7b602ceb9afd625aaaa607793d75f5dc3fbb7bfe76861"],["realms/layout-editor.mjs","39612056fcf97bcd159948af2b9f585a6b2f00bf3b3e9bb24de7b778a0169a26"],["realms/social-ui.mjs","28d17801047af50f6f14623318be5dd788d0ff4c1f0a386f3dfede99c47d5009"]];
+ const SCOPE=self.registration.scope;
+ const PREFIX='nan-browser-preview:'+SCOPE+':';
+ const url=path=>new URL(path,SCOPE).href;
+--- a/host/public/realms/gear.mjs
++++ b/host/public/realms/gear.mjs
+@@ -138,13 +138,15 @@
+ }
+ const gearBad=error=>({ok:false,message:error});
+ const gearGood=(message,xp=0)=>({ok:true,message,xp});
+-export function gearForgeAction(s,p,b,a){
++export function gearForgeAction(s,p,b,a,canFit=()=>true){
+  if(a.action==='gearPart'){
+   const part=gearOwn(GEAR_PARTS,a.part);if(!part)return gearBad('Choose a valid component.');
+   if(Object.keys(p.gearParts??{}).length>=GEAR_PART_LIMIT)return gearBad('Assemble some components before making more.');
+   const cost=a.material==='refined'?gearRefinedPartCost(a.part):part.cost;
+   if(!cost)return gearBad('That component has no refined-material recipe.');
+-  if(!gearPay(p,realmCost(s,cost,'gearCost')))return gearBad('Your pack lacks the materials for this component.');
++  const materials=realmCost(s,cost,'gearCost');
++  if(!canFit(1-Object.entries(materials).reduce((n,[k,q])=>n+(k==='gold'?0:q),0)))return gearBad('Make room in your pack first.');
++  if(!gearPay(p,materials))return gearBad('Your pack lacks the materials for this component.');
+   const rank=gearCraftRank(p,a.part),id=gearId(s);
+   const rarity=partRarity(rank,gearRoll(s,s.serial,a.part,612));
+   const entry=generateGearPart(a.part,rarity,gearRoll(s,s.serial,a.part,621),id);
+@@ -166,7 +168,9 @@
+  if(a.action==='gearRune'){
+   const rune=gearOwn(GEAR_RUNES,a.rune);if(!rune)return gearBad('Choose a rune to inscribe.');
+   if((p.gearRunes?.[a.rune]??0)>=40)return gearBad('You already have forty of this rune.');
+-  if(!gearPay(p,realmCost(s,rune.cost,'gearCost')))return gearBad('Your pack lacks the materials for this rune.');
++  const materials=realmCost(s,rune.cost,'gearCost');
++  if(!canFit(1-Object.entries(materials).reduce((n,[k,q])=>n+(k==='gold'?0:q),0)))return gearBad('Make room in your pack first.');
++  if(!gearPay(p,materials))return gearBad('Your pack lacks the materials for this rune.');
+   const runes=p.gearRunes??={};runes[a.rune]=(runes[a.rune]??0)+1;
+   return gearGood(rune.name+' inscribed.',4);
+  }
+--- a/host/public/realms/index.html
++++ b/host/public/realms/index.html
+@@ -25,7 +25,9 @@
+ <aside class="lobby-history" aria-labelledby="lobbyHistoryTitle">
+ <div class="lobby-history-heading"><p class="rpg-kicker">The realm evolves</p><h2 id="lobbyHistoryTitle">Recent changes</h2></div>
+ <div class="lobby-history-list" role="region" aria-label="Scrollable patch notes" tabindex="0">
+-<details class="lobby-patch" open><summary><span class="lobby-patch-version" aria-label="Preview 095">095</span><span>Recently Heard</span></summary>
++<details class="lobby-patch" open><summary><span class="lobby-patch-version" aria-label="Preview 096">096</span><span>Cargo and Carrying Limits</span></summary>
++<ul><li>Handcarts carry 300 item units in addition to three bodies. Interact with a cart to load or take items.</li><li>Packs hold 100 items and storehouses start at 1,000. Gold does not take item space.</li><li>Existing stock is preserved. Full storehouses leave excess deliveries in a recoverable pile.</li></ul></details>
++<details class="lobby-patch"><summary><span class="lobby-patch-version" aria-label="Preview 095">095</span><span>Recently Heard</span></summary>
+ <ul><li>Talk opens empty and discards unsent drafts on close.</li><li>Recently heard keeps the nearby speech you actually heard, even after the overhead bubble fades.</li><li>Nearby speech fades into symbols with distance. Moving closer while a bubble is active makes its words clearer.</li></ul></details>
+ <details class="lobby-patch"><summary><span class="lobby-patch-version" aria-label="Preview 094">094</span><span>Grass Clearing &amp; Terrain Work</span></summary>
+ <ul><li>Gathering the last fiber clears the clump. Partially cut grass still regrows.</li><li>Toggle Nearby terrain height in the Field Menu to see the construction-style labels without placing a building. Zoom in to read the labels.</li><li>Digging, filling, and pouring share a short cooldown. Flatten ground rounds the selected tile to the nearest tenth.</li></ul></details>
+--- a/host/public/realms/shop.mjs
++++ b/host/public/realms/shop.mjs
+@@ -51,7 +51,7 @@
+  return stock;
+ }
+ 
+-export function checkoutRealmShop(s,p,a,price){
++export function checkoutRealmShop(s,p,a,price,canFit=()=>true){
+  const stock=realmShopStock(s,p,a.id);
+  if(s.localDialogue&&['buy','sell'].some(side=>shopOwn(shopOwn(a.draft,side),'lockpick')!==undefined))
+   return shopError('Lockpicks are sold at stocked market stalls, not this counter.');
+@@ -60,6 +60,7 @@
+  const result=inspectRealmShop(stock,p.pack,a.draft,(k,side)=>price(s,k,side),a.quote);
+  if(!result.ok)return result;
+  const {order,bought,sold,net,packGold,shopGold}=result;
++ if(!canFit(bought-sold))return shopError('That basket would overfill your pack. Sell or store items first.');
+  for(const side of shopSides)for(const [item,count] of Object.entries(order[side])){
+   const origin=side==='buy'?stock:p.pack,destination=side==='buy'?p.pack:stock;
+   shopSet(origin,item,shopCount(origin,item)-count);
+--- a/host/public/realms/sim.mjs
++++ b/host/public/realms/sim.mjs
+@@ -48,6 +48,55 @@
+ const has=(o,need)=>things(need).every(([k,n])=>(o[k]??0)>=n);
+ function add(o,k,n){const next=(o[k]??0)+n;if(next>0)o[k]=next;else delete o[k];}
+ function shift(from,to,k,n){n=Math.min(from[k]??0,n);if(n>0){add(from,k,-n);add(to,k,n);}return n;}
++// Physical units share space; currency is kept in a separate purse.
++export const PLAYER_CARGO=100,CART_CARGO=PLAYER_CARGO*3,STOREHOUSE_CARGO=1000;
++export const cargoWeight=pack=>things(pack??{}).reduce((n,[k,q])=>n+(k==='gold'?0:q),0);
++export const playerCargo=p=>cargoWeight(p.pack)+Object.keys(p.gearItems??{}).length+Object.keys(p.gearParts??{}).length+count(p.gearRunes??{});
++export function enableCargoLimits(s){
++ if(s.cargoCapacityVersion===1)return false;
++ s.cargoCapacityVersion=1;return true;
++}
++const cappedCargo=s=>s.cargoCapacityVersion===1;
++const packRoom=(s,p,key)=>!cappedCargo(s)||key==='gold'?Infinity:Math.max(0,PLAYER_CARGO-playerCargo(p));
++const storeRoom=(s,b,key)=>!cappedCargo(s)||b.type!=='store'||key==='gold'?Infinity:Math.max(0,STOREHOUSE_CARGO-cargoWeight(b.stock));
++const packFull=()=>msg(false,'Your pack is full. Store or drop items before taking more.');
++// Reconcile stock that arrives through campaigns, couriers and old work orders.
++// Existing items are never removed to force a legacy save under its new limit.
++function cargoStoreSnapshot(s){
++ if(!cappedCargo(s))return null;
++ return new Map(Object.values(s.buildings).filter(b=>b.type==='store'&&b.stock).map(b=>[b.id,{...b.stock}]));
++}
++function cargoOverflowPile(s,at,bag,flag,label,qualities){
++ // If a flooded tile has no dry bank within reach, keep the overflow as
++ // recoverable cargo on the same tile rather than deleting paid goods.
++ const prior=Object.values(s.drops).find(q=>q.overflowFor===label&&!q.reserved&&q.flag===(flag??null)&&q.ownerRole===(at.role??undefined)&&
++  (q.inside??null)===(at.inside??null)&&distance(at,q)<2);
++ const d=prior??depositDrop(s,at,bag,flag,.35)??(s.drops[next(s,'d')]={id:'d'+s.serial,x:at.x,y:at.y,pack:{},flag:flag??null,reserved:null,
++  ...(at.role?{ownerRole:at.role}:{}),...(at.inside?{inside:at.inside,houseHeight:houseLevel(at)}:{})});
++ if(prior||!count(d.pack))for(const [k,n] of things(bag))add(d.pack,k,n);
++ d.overflowFor=label;
++ for(const [k] of things(bag))if(qualities?.[k])(d.qualities??={})[k]=Math.max(d.qualities?.[k]??0,qualities[k]);
++ return d;
++}
++function cargoSplit(pack,before,excess){
++ const bag={};
++ for(const [k,n] of things(pack)){
++  if(k==='gold'||!excess)continue;
++  const take=Math.min(Math.max(0,n-(before[k]??0)),excess);
++  if(take){add(pack,k,-take);bag[k]=take;excess-=take;}
++ }
++ return bag;
++}
++function cargoStoreFinish(s,before){
++ if(!before)return;
++ for(const b of Object.values(s.buildings)){
++  if(b.type!=='store'||!b.stock||b.hp<=0)continue;
++  const prior=before.get(b.id)??{},excess=cargoWeight(b.stock)-Math.max(STOREHOUSE_CARGO,cargoWeight(prior));
++  if(excess<=0)continue;
++  const bag=cargoSplit(b.stock,prior,excess);
++  if(count(bag))cargoOverflowPile(s,{...doorPoint(b)},bag,b.flag,b.id,b.qualities);
++ }
++}
+ function pay(o,cost){if(!has(o,cost))return false;for(const [k,n] of things(cost))add(o,k,-n);return true;}
+ const stash=(s,k)=>s.buildings[k]?.stock;
+ const next=(s,p)=>p+(++s.serial);
+@@ -1529,6 +1578,10 @@
+ }
+ function hauler(s,n,b,dt,isBank){
+  if(!isBank&&!count(n.pack)&&haulWildBody(s,n,b,dt))return;
++ if(!isBank&&!storeRoom(s,b,'goods')){
++  const stuck=s.drops[n.task?.drop];if(stuck?.reserved===n.id)stuck.reserved=null;
++  if(n.task?.kind==='haul')n.task=null;return;
++ }
+  const assigned=s.drops[n.task?.drop];
+  const eligible=d=>!d.corpse&&d.ownerRole==null&&!d.ownerPerson&&!d.unclaimed&&d.flag===b.flag&&(!d.reserved||d.reserved===n.id)&&(isBank?d.pack.gold>0:things(d.pack).some(([k])=>k!=='gold'));
+  if(count(n.pack)){
+@@ -2930,6 +2983,7 @@
+  }
+  return out;
+ }
++export function canReadCartCargo(s,p,c){return alive(p)&&!p.ghost&&!!c&&(!c.driverRole||c.driverRole===p.role)&&canTakeDrop(s,p,c);}
+ export function canReachBodyCart(s,p,c){
+  if(!alive(p)||p.ghost||p.inside||houseLevel(p)||!c||c.driverRole&&c.driverRole!==p.role)return false;
+  const at=bodyCartPose(c,c.driverRole?p:null);
+@@ -2950,6 +3004,25 @@
+  if(!canReachBodyCart(s,p,c))return msg(false,'Stand by a cart you are allowed to use.');
+  if(!c.bodyIds)c.bodyIds=[];
+  const parked=()=>(s.bodyCarts??={})[c.id]??=(c);
++ if(type==='cartStore'||type==='cartTake'){
++  if(!cappedCargo(s))return msg(false,'Item cargo is not enabled in this realm.');
++  const store=type==='cartStore',item=COMMODITIES.includes(a.item)?a.item:null;
++  if(!item)return msg(false,'Choose an item from the cart or your pack.');
++  const n=Number.isSafeInteger(a.qty)&&a.qty>0&&a.qty<=500?a.qty:1;
++  const live=parked(),cargo=live.cargo??={},from=store?p.pack:cargo,to=store?cargo:p.pack;
++  const space=store?(item==='gold'?Infinity:Math.max(0,CART_CARGO-cargoWeight(cargo))):packRoom(s,p,item);
++  if(!space)return store?msg(false,'The handcart is full.'):packFull();
++  const moved=shift(from,to,item,Math.min(space,n));
++  if(!moved)return msg(false,'None of that item is available to move.');
++  const qualities=live.cargoQualities??={},src=store?(p.quality??={}):qualities,dst=store?qualities:(p.quality??={});
++  if(src[item])dst[item]=Math.max(dst[item]??0,src[item]);
++  if(!from[item])delete src[item];
++  if(store){
++   if(!p.pack[item]&&p.weapon===item&&!gearEquippedItem(p,'weapon'))p.weapon=null;
++   if(!p.pack[item]&&p.armor===item&&!gearEquippedItem(p,'armor'))p.armor=null;
++  }
++  return msg(true,(store?'Loaded ':'Unloaded ')+moved+' '+display(item)+'.');
++ }
+  if(type==='hitchBodyCart'){
+   if(p.bodyCart===c.id){haltBodyCart(s,p);return msg(true,'Handcart set down.');}
+   if(p.bodyCart||p.bodyCarry)return msg(false,'Set your current load down first.');
+@@ -4960,6 +5033,7 @@
+ }
+ export function advanceRealm(s,seconds,active=[1,2],frameDriven=false,moves=null){
+  if(s.goblinBands===1)registerGoblinBandEvents(s,(kind,details)=>goblinBandJournal(s,kind,details));
++ const cargoBefore=cargoStoreSnapshot(s);
+  beginBuildingQueries(s);
+  try{
+  for(let left=Math.max(0,seconds);left>1e-6;){
+@@ -5035,7 +5109,7 @@
+   if(s.fx.length)s.fx=s.fx.filter(e=>e.t+1>s.time);
+   if(duels)battleFields.delete(s);
+  }
+- }finally{endBuildingQueries(s);battleFields.delete(s);}
++ }finally{cargoStoreFinish(s,cargoBefore);endBuildingQueries(s);battleFields.delete(s);}
+  return s;
+ }
+ const msg=(ok,message)=>({ok,message});
+@@ -5719,6 +5793,22 @@
+  delete p.bodyCarry;return msg(true,'Body placed at your feet.');
+ }
+ export function applyRealm(s,role,a){
++ if(!cappedCargo(s)||!s.players[role]||!a||typeof a!=='object')return applyRealmAction(s,role,a);
++ const p=s.players[role],before={...p.pack},used=playerCargo(p);
++ // Only actions that can change world stock need a complete census.
++ const stock=['dialogue','npcQuest','quest','industry','forge','market','cancel','party','visit','barter','shopCheckout'].includes(a.action)?cargoStoreSnapshot(s):null;
++ const result=applyRealmAction(s,role,a);
++ cargoStoreFinish(s,stock);
++ if(s.players[role]===p&&playerCargo(p)>Math.max(PLAYER_CARGO,used)){
++  const overflow=cargoSplit(p.pack,before,playerCargo(p)-Math.max(PLAYER_CARGO,used));
++  if(count(overflow)){
++   cargoOverflowPile(s,p,overflow,sector(s,p.x,p.y),'pack:'+p.id,p.quality);
++   if(result.ok)result.message=(result.message?result.message+' ':'')+'Your pack is full; excess was left in your belongings nearby.';
++  }
++ }
++ return result;
++}
++function applyRealmAction(s,role,a){
+  if(!a||typeof a!=='object'||!s.players[role])return msg(false,'Invalid action.');
+  const p=s.players[role],b=record(s.buildings,a.id),type=String(a.action??'');let err=null;
+  if(['socialOffer','socialReply','socialKick','socialLeave','socialFactionPermission'].includes(type))return socialAction(s,p,a,type);
+@@ -5743,6 +5833,7 @@
+  switch(type){
+  case 'drawWell':{
+   if(!canReachWell(s,p,b))return msg(false,'Stand beside an intact well, outdoors.');
++  if(!packRoom(s,p,'water'))return packFull();
+   if(!drawWell(s,p,b))return msg(false,'This well has run dry. It needs nearby freshwater to recharge.');
+   grant(s,p,2);eventPoint(s,'gather',p.x,p.y,b.x,b.y,null,'gather',true,'water');
+   return msg(true,'Drew one Water from the well.');
+@@ -5826,7 +5917,7 @@
+   }
+   break;
+  }
+- case 'earth':err=alterGround(s,p,a);if(!err&&a.mode==='flatten')dialogue=msg(true,'Ground rounded to '+groundHeight(s,Math.floor(a.x)+.5,Math.floor(a.y)+.5).toFixed(1)+'.');break;
++ case 'earth':if(['dig','collectMaterial'].includes(a.mode)&&!packRoom(s,p,'dirt'))return packFull();err=alterGround(s,p,a);if(!err&&a.mode==='flatten')dialogue=msg(true,'Ground rounded to '+groundHeight(s,Math.floor(a.x)+.5,Math.floor(a.y)+.5).toFixed(1)+'.');break;
+  case 'industry':{
+   if(a.mode!=='recover'&&!canUseFactionService(s,p,b))return msg(false,'This faction has not given you Interaction permission.');
+   const result=workshopAction(s,p,b,a);
+@@ -5874,6 +5965,7 @@
+   dialogue=msg(true,'Construction cancelled. Recover the reserved materials at the site.');break;
+  }
+  case 'gather':{
++  if(!packRoom(s,p,'wood'))return packFull();
+   const k=String(a.target),[x,y]=k.split(',').map(Number);
+   const position=/^-?\d+,-?\d+$/.test(k)?resourcePosition(s,x,y):null;
+   const kind=position&&distance(p,position)<=1.7?nodeAt(s,x,y):null;
+@@ -5894,7 +5986,9 @@
+   const from=type==='withdraw'?b.stock:p.pack,to=type==='withdraw'?p.pack:b.stock;
+   const earmarked=b.type==='smith'&&owned?Object.entries(b.legacyOrders??{}).reduce((sum,[r,bag])=>sum+(Number(r)!==p.role?(bag[item]??0):0),0):0;
+   const available=owned?Math.max(0,freeAt(s,b,item)-earmarked):Math.min(yourOrder,b.stock[item]??0);
+-  const taken=shift(from,to,item,type==='withdraw'?Math.min(qty,available):qty);
++  const room=type==='withdraw'?packRoom(s,p,item):storeRoom(s,b,item);
++  if(!room)return type==='withdraw'?packFull():msg(false,'The storehouse is full.');
++  const taken=shift(from,to,item,Math.min(room,type==='withdraw'?Math.min(qty,available):qty));
+   if(!taken){err='None available here, or it is reserved for an order.';break;}
+   if(type==='withdraw'&&yourOrder){const bag=b.legacyOrders[p.role];add(bag,item,-Math.min(yourOrder,taken));if(!count(bag))delete b.legacyOrders[p.role];}
+   if(type==='withdraw'&&b.qualities[item])p.quality[item]=b.qualities[item];
+@@ -5910,12 +6004,13 @@
+   return msg(true,'Body carried. Press Attack to put it down, use the Field Menu, or bring it to a handcart.');
+  }
+  case 'dropCorpse':return dropHeldCorpse(s,p);
+- case 'hitchBodyCart':case 'loadBodyCart':case 'unloadBodyCart':
++ case 'hitchBodyCart':case 'loadBodyCart':case 'unloadBodyCart':case 'cartStore':case 'cartTake':
+   return looseBodyCart(s,p,a,type);
+  case 'corpseLoot':case 'harvestCorpse':{
+   const d=record(s.drops,a.id);
+   if(!canReachCorpse(s,p,d))return msg(false,'Stand within reach of the body on the same floor to scavenge.');
+   if(type==='harvestCorpse'){
++   if(!packRoom(s,p,'meat'))return packFull();
+    if(d.corpse.meat<=0)return msg(false,'There is no meat to harvest.');
+    d.corpse.meat--;add(p.pack,'meat',1);grant(s,p,2);
+    eventPoint(s,'gather',p.x,p.y,d.x,d.y,d,'gather',true,'foliage');removeSpentCorpse(s,d);
+@@ -5926,17 +6021,24 @@
+   if((!all&&!item)||!loot.some(([k])=>all||k===item))return msg(false,'That part of the inventory is already empty.');
+   let taken=0;
+   for(const [k,n] of loot)if(all||k===item){
+-   taken+=shift(d.pack,p.pack,k,all||stack?n:qty);
+-   if(d.qualities?.[k])p.quality[k]=Math.max(p.quality[k]??0,d.qualities[k]);
+-  }
+-  removeSpentCorpse(s,d);return msg(taken>0,taken>0?'Moved loot into your inventory.':'There is no loot left.');
++   const moved=shift(d.pack,p.pack,k,Math.min(packRoom(s,p,k),all||stack?n:qty));taken+=moved;
++   if(moved&&d.qualities?.[k])p.quality[k]=Math.max(p.quality[k]??0,d.qualities[k]);
++  }
++  removeSpentCorpse(s,d);return taken?msg(true,'Moved loot into your inventory.'):packFull();
+  }
+  case 'pickup':{
+   const d=record(s.drops,a.id);if(d?.corpse)return msg(false,'Open the body’s loot inventory first.');
+   if(!d||d.reserved||!canReachDrop(s,p,d)){err='Walk to an unreserved pile.';break;}
+   if(!canTakeDrop(s,p,d)){err='Those belongings are not yours to take.';break;}
+-  for(const [k,n] of things(d.pack)){shift(d.pack,p.pack,k,n);if(d.qualities?.[k])p.quality[k]=d.qualities[k];}
+-  delete s.drops[d.id];break;
++  let picked=0;
++  for(const [k,n] of things(d.pack)){
++   const moved=shift(d.pack,p.pack,k,Math.min(n,packRoom(s,p,k)));picked+=moved;
++   if(moved&&d.qualities?.[k])p.quality[k]=Math.max(p.quality[k]??0,d.qualities[k]);
++  }
++  if(!picked)return packFull();
++  if(!count(d.pack))delete s.drops[d.id];
++  else dialogue=msg(true,'Picked up '+picked+'; the rest stays here.');
++  break;
+  }
+  case 'drop':{
+   const exact=s.floatObjects===1&&(Object.hasOwn(a,'x')||Object.hasOwn(a,'y'))?inspectLoosePlacement(s,p,'drop',a.x,a.y):null;
+@@ -5974,7 +6076,8 @@
+   if(type==='gearCommission'&&!Object.values(s.people).some(n=>n.job===b.id&&n.hp>0&&n.settled)){
+    err='No smith is assigned here. You can still make components yourself.';break;
+   }
+-  const result=type==='gearCommission'?gearForgeCommission(s,p,b,a.kind):type==='gearClaim'?gearClaimOrder(p,b,a):gearForgeAction(s,p,b,a);
++  if(type==='gearClaim'&&!packRoom(s,p,'gear'))return packFull();
++  const result=type==='gearCommission'?gearForgeCommission(s,p,b,a.kind):type==='gearClaim'?gearClaimOrder(p,b,a):gearForgeAction(s,p,b,a,net=>net<=packRoom(s,p,'gear'));
+   if(!result.ok)err=result.message;
+   else {if(result.xp)grant(s,p,result.xp);dialogue=msg(true,result.message);}
+   break;
+@@ -6011,6 +6114,7 @@
+  case 'ballista':{
+   const g=record(s.ballistae,a.id);if(!g||g.role!==role||distance(g,p)>1.5){err='Stand beside your deployed ballista.';break;}
+   if(a.mode==='pack'){
++   if(!packRoom(s,p,'ballista'))return packFull();
+    if(g.gearItem)(p.gearItems??={})[g.gearItem.id]=g.gearItem;else add(p.pack,'ballista',1);
+    delete s.ballistae[g.id];
+   }else g.aim=!g.aim;
+@@ -6042,9 +6146,9 @@
+  }
+  case 'market-zone':
+  case 'marketZone':return defineMarketZone(s,p,a.flag,a.points,canBuildProperty);
+- case 'civicStallBuy':return buyCivicStall(s,p,a.id,a.item,civicApi);
+- case 'tavernBuy':return buyTavernServing(s,p,b,a.item,civicApi);
+- case 'civicSmithBuy':return buyCivicSmithGear(s,p,b,a.gear,civicApi);
++ case 'civicStallBuy':if(!packRoom(s,p,'goods'))return packFull();return buyCivicStall(s,p,a.id,a.item,civicApi);
++ case 'tavernBuy':if(!packRoom(s,p,'goods'))return packFull();return buyTavernServing(s,p,b,a.item,civicApi);
++ case 'civicSmithBuy':if(!packRoom(s,p,'gear'))return packFull();return buyCivicSmithGear(s,p,b,a.gear,civicApi);
+  case 'wall':err=planWall(s,p,a);break;
+  case 'market':
+   if(!near()||b.type!=='market'||!canInteractProperty(s,p,b))err='Visit your settlement market to dispatch a caravan.';
+@@ -6062,11 +6166,12 @@
+   if(!q||distance(p,q)>4){err='Walk into the settlement.';break;}
+   err=quest(s,p,touchSite(s,q),a);break;
+  }
+- case 'shopCheckout':return checkoutRealmShop(s,p,a,realmTradePrice);
++ case 'shopCheckout':return checkoutRealmShop(s,p,a,realmTradePrice,net=>net<=packRoom(s,p,'goods'));
+  case 'barter':{
+   if(item==='lockpick'&&s.localDialogue){err='Buy lockpicks from a stocked market stall.';break;}
+   const q=record(s.known,a.id);
+   if(!q||(s.directed?!(p.inside&&s.buildings[p.inside]?.type==='market'&&s.buildings[p.inside]?.flag===stewardData(s).towns[q.id]?.flag):distance(p,q)>4)||!item||item==='gold'){err='Visit the trading post.';break;}
++  if(a.mode==='buy'&&qty>packRoom(s,p,item))return packFull();
+   const buy=a.mode==='buy', from=buy?q.stock:p.pack,to=buy?p.pack:q.stock;
+   const rate=realmTradePrice(s,item,buy?'buy':'sell');
+   if(!has(from,{[item]:qty})||!has(to,{gold:rate*qty})){err='Not enough stock or gold.';break;}
+--- a/host/public/realms/ui.mjs
++++ b/host/public/realms/ui.mjs
+@@ -1,7 +1,7 @@
+ import {renderSpecialTree} from './special-panel.mjs';
+ import {equippedSpecial} from './special-tree.mjs';
+ import {civicRankLevel,isCivicCaptain} from './civic-ranks.mjs';
+-import {enableRoyalRealms} from './sim.mjs';
++import {enableRoyalRealms,enableCargoLimits,PLAYER_CARGO,CART_CARGO,STOREHOUSE_CARGO,cargoWeight,playerCargo} from './sim.mjs';
+ import {canReachWell,wellWaterStatus} from './sim.mjs';
+ import {archiveSoloFall,exportSoloFall} from './dynasty-saves.mjs';
+ import {installReleaseNotices} from './release-notices.mjs';
+@@ -623,7 +623,7 @@
+ function begin(){
+  impacts.reset(s.impactSerial??0);contactUntil=0;
+  enableDirector(s,{combat:true});
+- if(mode==='solo'){sealRealmAppearances(s);enableRoyalRealms(s);enableDynasty(s);s.localDialogue=true;s.director.radioMode='local';enableSlowerClock(s);enableLivingFrontier(s);enableOceanCycle(s);enableHostileFrontier(s);enableGoblinBands(s);enableSteadyWater(s,true,true,true,true,true);enableRetribution(s);enableWildernessGrowth(s);enableFloatObjects(s);enableBountifulResources(s);reveal(s,me());}
++ if(mode==='solo'){sealRealmAppearances(s);enableRoyalRealms(s);enableDynasty(s);s.localDialogue=true;s.director.radioMode='local';enableSlowerClock(s);enableLivingFrontier(s);enableOceanCycle(s);enableHostileFrontier(s);enableGoblinBands(s);enableSteadyWater(s,true,true,true,true,true);enableRetribution(s);enableWildernessGrowth(s);enableFloatObjects(s);enableBountifulResources(s);enableCargoLimits(s);reveal(s,me());}
+  if(SELF&&mode==='solo')setTimeout(fetchCatalog,850);
+  if(innerWidth<=720&&cam.f<.75)cam.f=.75;
+  releaseTouchFacing();setTouchSprint(false);padOwnsCursor=false;padSprint=false;padCursorMode=false;padCursor=null;$('lobby').hidden=true;playLayout();interpolated.clear();history=[];arrival=0;averageArrival=SELF?90:145;worldPlayback.reset();travel.reset();combatPresentation.clear();inputClock=performance.now();clickPrediction=null;localPose={...me()};correction=null;strideX=strideY=0;lastVisualStride=null;pan=false;pointer=null;localAim=null;gatherPending=false;guardInputs.clear();guardKey=false;$('block').setAttribute('aria-pressed','false');
+@@ -1395,7 +1395,18 @@
+  commands();
+  if(force&&dialogContext)body();
+ }
+-function inventory(p){return renderRpgPack(p,dialogContext);}
++const cargoMeter=(used,max)=>'<p class="dim"><strong>'+used+' / '+max+' items</strong>'+(used>max?' · Over capacity. Remove items to make room.':'')+' · Gold uses no item space.</p>';
++function inventory(p){return (s.cargoCapacityVersion===1?cargoMeter(playerCargo(p),PLAYER_CARGO):'')+renderRpgPack(p,dialogContext);}
++function cartCargoPanel(c,p){
++ if(s.cargoCapacityVersion!==1)return '';
++ const row=(k,n,act)=>'<li><strong>'+esc(display(k))+' × '+n+'</strong> '+button(act==='cartStore'?'Load 1':'Take 1',{act,id:c.id,item:k,qty:1})+
++  (n>1?' '+button(act==='cartStore'?'Load stack':'Take stack',{act,id:c.id,item:k,qty:Math.min(n,500)}):'')+'</li>';
++ const section=(title,pack,act)=>{const rows=Object.entries(pack??{}).filter(([k,n])=>n>0&&COMMODITIES.includes(k));
++  return '<details'+((dialogContext?.cargoDetails?.[act]??(act==='cartTake'))?' open':'')+' data-cart-section="'+act+'"><summary>'+title+'</summary>'+
++   (rows.length?'<ul class="cart-cargo">'+rows.map(([k,n])=>row(k,n,act)).join('')+'</ul>':'<p class="dim">No items here.</p>')+'</details>';};
++ return '<h3>Handcart cargo</h3>'+cargoMeter(cargoWeight(c.cargo),CART_CARGO)+
++  section('In the cart',c.cargo,'cartTake')+section('Load from your pack ('+playerCargo(p)+' / '+PLAYER_CARGO+')',p.pack,'cartStore');
++}
+ function realmSpellbook(p){
+  const known=Object.entries(REALM_SPELLS).filter(([k])=>p.learnedSpells?.includes(k));
+  const entries=known.map(([k,v])=>({id:k,icon:'rune',name:v.name,label:'Learned spell',tag:Math.round(v.mana*realmOption(s,'spellCost'))+' MP',
+@@ -1408,10 +1419,11 @@
+ }
+ 
+ function storage(b){
++ const meter=b.type==='store'&&s.cargoCapacityVersion===1?cargoMeter(cargoWeight(b.stock),STOREHOUSE_CARGO):'';
+  const p=me(),items=b.type==='bank'?['gold']:b.type==='smith'?Object.keys(b.stock):COMMODITIES.filter(k=>p.pack[k]||b.stock[k]);
+  const permitted=canInteractProperty(s,p,b);
+- if(!permitted&&b.type!=='smith')return '<p>Only players with Interaction permission may use these stores.</p>';
+- return renderRpgDossier(items.map(k=>({id:k,name:display(k),icon:k==='gold'?'coin':'pack',label:'Stored goods',
++ if(!permitted&&b.type!=='smith')return meter+'<p>Only players with Interaction permission may use these stores.</p>';
++ return meter+renderRpgDossier(items.map(k=>({id:k,name:display(k),icon:k==='gold'?'coin':'pack',label:'Stored goods',
+   tag:'×'+(b.stock[k]??0),info:[['In storage',b.stock[k]??0],['In your pack',p.pack[k]??0]],
+   actions:[p.pack[k]&&permitted&&b.type!=='smith'?rpgButton('Deposit all','deposit',{id:b.id,item:k,qty:Math.min(500,p.pack[k])},true):'',
+    b.stock[k]&&permitted?rpgButton('Withdraw one','withdraw',{id:b.id,item:k}):'',
+@@ -1884,7 +1896,7 @@
+    '<p>Body spaces: '+bodies.length+'/3. Hitch the handcart and walk to pull it outdoors.</p>'+
+    (canReachBodyCart(s,p,c)?'<p>'+button(p.bodyCart===c.id?'Unhitch cart':'Hitch cart',{act:'hitchBodyCart',id:context})+
+     (held&&bodies.length<3?' '+button('Load carried body',{act:'loadBodyCart',id:context}):'')+'</p>'+
+-    bodies.map(d=>'<article class="loot-card"><strong>'+esc(d.corpse.name)+'</strong>'+button('Unload at your feet',{act:'unloadBodyCart',id:context,body:d.id})+'</article>').join(''):
++    cartCargoPanel(c,p)+bodies.map(d=>'<article class="loot-card"><strong>'+esc(d.corpse.name)+'</strong>'+button('Unload at your feet',{act:'unloadBodyCart',id:context,body:d.id})+'</article>').join(''):
+     '<p class="dim">Stand within reach of a handcart you are allowed to use.</p>');
+  }
+  if(which==='familyTree')out='<p class="dim">Follow parents and children across generations. A living heir can carry on your run after your death.</p>'+familyChart(p);
+@@ -2049,6 +2061,8 @@
+  if(which==='gameOptions'&&dialogContext.ruleFilter)filterGameOptions();
+ }
+ $('body').addEventListener('toggle',e=>{
++ const cargo=e.target.dataset?.cartSection;
++ if(cargo&&dialogContext?.which==='bodyCart'&&e.target.isConnected)(dialogContext.cargoDetails??={})[cargo]=e.target.open;
+  const member=e.target.dataset?.factionMember;
+  if(member&&dialogContext?.which==='social'&&e.target.isConnected)(dialogContext.factionMemberTabs??={})[member]=e.target.open;
+  const group=e.target.dataset?.familyGroup;
+@@ -2319,6 +2333,13 @@
+  }
+  if(act==='goto'){action({action:'move',x:Number(a.x),y:Number(a.y)});$('dialog').close();pan=false;return;}
+  if(act==='drawWell'){const here=dialogContext;if(await action({action:act,id:a.id})&&dialogContext===here)body();return;}
++ if(['cartStore','cartTake'].includes(act)){
++  const here=dialogContext,b=e.target.closest('button');
++  if(!b||b.disabled)return;b.disabled=true;
++  try{if(await action({action:act,id:a.id,item:a.item,qty:Number(a.qty)})&&dialogContext===here)body();}
++  finally{if(b.isConnected)b.disabled=false;}
++  return;
++ }
+  if(['carryCorpse','dropCorpse','hitchBodyCart','loadBodyCart','unloadBodyCart'].includes(act)){
+   const here=dialogContext;
+   if(await action({action:act,id:a.id,body:a.body})&&dialogContext===here){
+--- a/host/public/realms/view.css
++++ b/host/public/realms/view.css
+@@ -369,3 +369,7 @@
+ .minimal-shell .heard-nearby li{padding:.35rem .45rem;border-bottom:1px solid #a68a5740;overflow-wrap:anywhere}
+ .minimal-shell .heard-nearby li strong,.minimal-shell .heard-nearby li span{display:block}
+ .minimal-shell .heard-nearby li strong{font-size:.82em;color:#dcc28e}
++
++.minimal-shell .cart-cargo{list-style:none;padding:0;margin:.3rem 0 .7rem;max-height:15rem;overflow:auto}
++.minimal-shell .cart-cargo li{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;padding:.28rem;border-bottom:1px solid #a68a5740}
++.minimal-shell .cart-cargo li strong{flex:1;min-width:7rem}
+--- a/host/public/realms/world.mjs
++++ b/host/public/realms/world.mjs
+@@ -1,3 +1,4 @@
++import {COMMODITIES} from './rules.mjs';
+ import {createRoadAlignment,roadLinePoints,sameRoadLine,segmentGap} from './road-alignment.mjs';
+ import {weatherFrontForSlot} from './weather.mjs';
+ export const SIDE=16, DAY=180, CURRENT_REALM_GEN=6;
+@@ -2268,6 +2269,10 @@
+     const p=source.players?.[raw.driverRole];
+     if(Number.isFinite(p?.bodyCartX)&&Number.isFinite(p?.bodyCartY)){v.x=p.bodyCartX+dx;v.y=p.bodyCartY+dy;}
+     if(!Array.isArray(v.bodyIds)||v.bodyIds.length>3)throw Error('A handcart cargo list is invalid.');
++    if(v.cargo!=null&&(!v.cargo||Array.isArray(v.cargo)||typeof v.cargo!=='object'||
++        Object.entries(v.cargo).some(([item,n])=>!COMMODITIES.includes(item)||!Number.isSafeInteger(n)||n<1)||
++        Object.entries(v.cargo).reduce((sum,[item,n])=>sum+(item==='gold'?0:n),0)>300))
++     throw Error('A handcart item manifest is invalid.');
+     v.bodyIds=idList(v.bodyIds.filter(key=>Object.hasOwn(source.drops??{},key)&&source.drops[key].cartId===k));
+     delete v.driverRole;
+    }
+--- a/host/worker/build.mjs
++++ b/host/worker/build.mjs
+@@ -9,4 +9,4 @@
+ const server=readFileSync('worker/server.mjs','utf8').replace(/^import.+\n/gm,'')+'\n'+readFileSync('worker/realm-server.mjs','utf8')+'\n'+readFileSync('worker/realm-party.mjs','utf8')+'\n'+readFileSync('worker/realm-wake.mjs','utf8')+'\n'+readFileSync('worker/campaign-source.mjs','utf8')+'\n'+readFileSync('worker/radio-provider.mjs','utf8');
+ rmSync('dist',{force:true,recursive:true});mkdirSync('dist/.openai',{recursive:true});mkdirSync('dist/server',{recursive:true});
+ if(existsSync('.openai/hosting.json'))writeFileSync('dist/.openai/hosting.json',readFileSync('.openai/hosting.json'));
+-writeFileSync('dist/server/index.js','const ASSETS = '+JSON.stringify(assets)+';\n'+model+'\nconst Realms=(()=>{\n'+realm+'\nreturn {realmSocialView,stopRealmRest,enableRoyalRealms,validateHumanAppearance,sealRealmAppearances,enableDynasty,dynastyFallSnapshots,createRealmSpeechStore,realmHearingClarity,matchingHouseFloor,distance,CURRENT_REALM_GEN,createRealm,advanceRealm,advanceRestingRealm,advanceRealmCombatMotion,combatIsHot,setRealmFacing,applyRealm,terrain,nodeAt,waterTile,nearSites,REALM_PLAY_RATE,REALM_MOTION_MS,replayRealmMotion,stopRealmStride,enableDirector,enableHostileFrontier,enableGoblinBands,enableSteadyWater,waterUnitHeight,enableRetribution,enableWildernessGrowth,enableBountifulResources,enableFloatObjects,enableLivingFrontier,enableSlowerClock,enableOceanCycle,enableFullerWater,enableDoubledWater,oceanWaterAvailable,reveal,explored,applyDirector,stewardView,validateJob,validateHubQuests,setRealmOptions,applyRealmCreationOptions,radioContext,applyAutomaticRadio,realmGuest,noteWorld,realmEditStock,realmCustomEvent,annexWorld};})();\n'+server);
++writeFileSync('dist/server/index.js','const ASSETS = '+JSON.stringify(assets)+';\n'+model+'\nconst Realms=(()=>{\n'+realm+'\nreturn {realmSocialView,stopRealmRest,enableRoyalRealms,validateHumanAppearance,sealRealmAppearances,enableDynasty,dynastyFallSnapshots,createRealmSpeechStore,realmHearingClarity,matchingHouseFloor,distance,CURRENT_REALM_GEN,createRealm,advanceRealm,advanceRestingRealm,advanceRealmCombatMotion,combatIsHot,setRealmFacing,applyRealm,terrain,nodeAt,waterTile,nearSites,REALM_PLAY_RATE,REALM_MOTION_MS,replayRealmMotion,stopRealmStride,enableDirector,enableHostileFrontier,enableGoblinBands,enableSteadyWater,waterUnitHeight,enableRetribution,enableWildernessGrowth,enableBountifulResources,enableFloatObjects,enableLivingFrontier,enableSlowerClock,enableOceanCycle,enableFullerWater,enableDoubledWater,enableCargoLimits,canReadCartCargo,oceanWaterAvailable,reveal,explored,applyDirector,stewardView,validateJob,validateHubQuests,setRealmOptions,applyRealmCreationOptions,radioContext,applyAutomaticRadio,realmGuest,noteWorld,realmEditStock,realmCustomEvent,annexWorld};})();\n'+server);
+--- a/host/worker/realm-server.mjs
++++ b/host/worker/realm-server.mjs
+@@ -79,6 +79,13 @@
+   if(s.bodyCarts)view.bodyCarts=Object.fromEntries(Object.entries(s.bodyCarts).filter(([,c])=>canSeeBodyDriver(c.driverRole)));
+   if(s.drops)view.drops=Object.fromEntries(Object.entries(s.drops).filter(([,d])=>canSeeBodyDriver(d.carriedByRole)&&canSeeCart(d.cartId)));
+  }
++ if(view.bodyCarts&&s.cargoCapacityVersion===1){
++  const self=s.players[role];
++  view.bodyCarts=Object.fromEntries(Object.entries(view.bodyCarts).map(([id,c])=>{
++   if(!c.cargo||Realms.canReadCartCargo(s,self,c))return [id,c];
++   const {cargo,cargoQualities,...pose}=c;return [id,pose];
++  }));
++ }
+  for(const k of ['people','foes'])view[k]=omitNpcState(k,s[k]);
+  for(const [id,b] of Object.entries(s.buildings))if(b.familyBellTargets||b.familyShelterUntil){
+   if(view.buildings===s.buildings)view.buildings={...s.buildings};
+@@ -245,6 +252,7 @@
+ }
+ async function routeRealm(db,a,requiredRole=false,env=null,ctx=null,identity=null){
+  const codec=env?.ASHEN_SELF_HOSTED?env.ASHEN_LOCAL_CODEC:null;
++ const cargoLimits=!!env?.ASHEN_SELF_HOSTED&&(env.ASHEN_HOST_SEQUENCE??85)>=97;
+  const doubleWater=!!env?.ASHEN_SELF_HOSTED&&(env.ASHEN_HOST_SEQUENCE??85)>=94;
+  const fullerWater=!!env?.ASHEN_SELF_HOSTED&&(env.ASHEN_HOST_SEQUENCE??85)>=85;
+  const clock=env?.ASHEN_REALM_TIMING?()=>performance.now():()=>0;
+@@ -257,7 +265,7 @@
+   const seed=crypto.getRandomValues(new Uint32Array(1))[0];
+   const g={at:now,seen:[0,0,now],world:Realms.createRealm(seed,Realms.CURRENT_REALM_GEN,chosen),receipts:{1:[],2:[]}};Realms.enableDirector(g.world,{combat:true});
+   Realms.enableDirector(g.world).radioMode='local';
+-  if(env?.ASHEN_SELF_HOSTED){Realms.enableRoyalRealms(g.world);g.world.biomeEcology=1;g.world.localDialogue=true;Realms.enableSlowerClock(g.world);Realms.enableLivingFrontier(g.world);Realms.enableOceanCycle(g.world);Realms.enableHostileFrontier(g.world);Realms.enableGoblinBands(g.world);Realms.enableSteadyWater(g.world,true,true,true,true,true);if(fullerWater)Realms.enableFullerWater(g.world);if(doubleWater)Realms.enableDoubledWater(g.world);Realms.enableRetribution(g.world);Realms.enableWildernessGrowth(g.world);Realms.enableFloatObjects(g.world);Realms.enableBountifulResources(g.world);}
++  if(env?.ASHEN_SELF_HOSTED){Realms.enableRoyalRealms(g.world);g.world.biomeEcology=1;g.world.localDialogue=true;Realms.enableSlowerClock(g.world);Realms.enableLivingFrontier(g.world);Realms.enableOceanCycle(g.world);Realms.enableHostileFrontier(g.world);Realms.enableGoblinBands(g.world);Realms.enableSteadyWater(g.world,true,true,true,true,true);if(fullerWater)Realms.enableFullerWater(g.world);if(doubleWater)Realms.enableDoubledWater(g.world);if(cargoLimits)Realms.enableCargoLimits(g.world);Realms.enableRetribution(g.world);Realms.enableWildernessGrowth(g.world);Realms.enableFloatObjects(g.world);Realms.enableBountifulResources(g.world);}
+   if(env?.ASHEN_SELF_HOSTED&&a.options!==undefined){
+    if(!identity)return {ok:false,error:'Only the host can create a realm with custom rules.'};
+    const adjusted=Realms.setRealmOptions(g.world,a.options);
+@@ -298,10 +306,11 @@
+   const bandsPatched=!!env?.ASHEN_SELF_HOSTED&&Realms.enableGoblinBands(g.world);
+   const waterPatched=!!env?.ASHEN_SELF_HOSTED&&Realms.enableSteadyWater(g.world,true,true,true,true,true);
+   const volumePatched=fullerWater&&Realms.enableFullerWater(g.world);
++  const cargoPatched=cargoLimits&&Realms.enableCargoLimits(g.world);
+   const doublePatched=doubleWater&&Realms.enableDoubledWater(g.world);
+   const royalPatched=!!env?.ASHEN_SELF_HOSTED&&Realms.enableRoyalRealms(g.world);
+   const appearancePatched=Realms.sealRealmAppearances(g.world);
+-  const basePatched=doublePatched||volumePatched||royalPatched||appearancePatched||waterPatched||bandsPatched||dynastyPatched||resourcePatched||placementPatched||growthPatched||pacePatched||frontierPatched||hydroPatched||hostilePatched||buildingPatched;
++  const basePatched=cargoPatched||doublePatched||volumePatched||royalPatched||appearancePatched||waterPatched||bandsPatched||dynastyPatched||resourcePatched||placementPatched||growthPatched||pacePatched||frontierPatched||hydroPatched||hostilePatched||buildingPatched;
+   if(guest){
+    if(a.action==='partyJoin'){
+     const result=await partyJoin(db,g,row,a,identity,now,env);

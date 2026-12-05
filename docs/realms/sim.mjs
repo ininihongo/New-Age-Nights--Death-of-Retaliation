@@ -47,6 +47,55 @@ const count=o=>things(o).reduce((a,[,n])=>a+n,0);
 const has=(o,need)=>things(need).every(([k,n])=>(o[k]??0)>=n);
 function add(o,k,n){const next=(o[k]??0)+n;if(next>0)o[k]=next;else delete o[k];}
 function shift(from,to,k,n){n=Math.min(from[k]??0,n);if(n>0){add(from,k,-n);add(to,k,n);}return n;}
+// Physical units share space; currency is kept in a separate purse.
+export const PLAYER_CARGO=100,CART_CARGO=PLAYER_CARGO*3,STOREHOUSE_CARGO=1000;
+export const cargoWeight=pack=>things(pack??{}).reduce((n,[k,q])=>n+(k==='gold'?0:q),0);
+export const playerCargo=p=>cargoWeight(p.pack)+Object.keys(p.gearItems??{}).length+Object.keys(p.gearParts??{}).length+count(p.gearRunes??{});
+export function enableCargoLimits(s){
+ if(s.cargoCapacityVersion===1)return false;
+ s.cargoCapacityVersion=1;return true;
+}
+const cappedCargo=s=>s.cargoCapacityVersion===1;
+const packRoom=(s,p,key)=>!cappedCargo(s)||key==='gold'?Infinity:Math.max(0,PLAYER_CARGO-playerCargo(p));
+const storeRoom=(s,b,key)=>!cappedCargo(s)||b.type!=='store'||key==='gold'?Infinity:Math.max(0,STOREHOUSE_CARGO-cargoWeight(b.stock));
+const packFull=()=>msg(false,'Your pack is full. Store or drop items before taking more.');
+// Reconcile stock that arrives through campaigns, couriers and old work orders.
+// Existing items are never removed to force a legacy save under its new limit.
+function cargoStoreSnapshot(s){
+ if(!cappedCargo(s))return null;
+ return new Map(Object.values(s.buildings).filter(b=>b.type==='store'&&b.stock).map(b=>[b.id,{...b.stock}]));
+}
+function cargoOverflowPile(s,at,bag,flag,label,qualities){
+ // If a flooded tile has no dry bank within reach, keep the overflow as
+ // recoverable cargo on the same tile rather than deleting paid goods.
+ const prior=Object.values(s.drops).find(q=>q.overflowFor===label&&!q.reserved&&q.flag===(flag??null)&&q.ownerRole===(at.role??undefined)&&
+  (q.inside??null)===(at.inside??null)&&distance(at,q)<2);
+ const d=prior??depositDrop(s,at,bag,flag,.35)??(s.drops[next(s,'d')]={id:'d'+s.serial,x:at.x,y:at.y,pack:{},flag:flag??null,reserved:null,
+  ...(at.role?{ownerRole:at.role}:{}),...(at.inside?{inside:at.inside,houseHeight:houseLevel(at)}:{})});
+ if(prior||!count(d.pack))for(const [k,n] of things(bag))add(d.pack,k,n);
+ d.overflowFor=label;
+ for(const [k] of things(bag))if(qualities?.[k])(d.qualities??={})[k]=Math.max(d.qualities?.[k]??0,qualities[k]);
+ return d;
+}
+function cargoSplit(pack,before,excess){
+ const bag={};
+ for(const [k,n] of things(pack)){
+  if(k==='gold'||!excess)continue;
+  const take=Math.min(Math.max(0,n-(before[k]??0)),excess);
+  if(take){add(pack,k,-take);bag[k]=take;excess-=take;}
+ }
+ return bag;
+}
+function cargoStoreFinish(s,before){
+ if(!before)return;
+ for(const b of Object.values(s.buildings)){
+  if(b.type!=='store'||!b.stock||b.hp<=0)continue;
+  const prior=before.get(b.id)??{},excess=cargoWeight(b.stock)-Math.max(STOREHOUSE_CARGO,cargoWeight(prior));
+  if(excess<=0)continue;
+  const bag=cargoSplit(b.stock,prior,excess);
+  if(count(bag))cargoOverflowPile(s,{...doorPoint(b)},bag,b.flag,b.id,b.qualities);
+ }
+}
 function pay(o,cost){if(!has(o,cost))return false;for(const [k,n] of things(cost))add(o,k,-n);return true;}
 const stash=(s,k)=>s.buildings[k]?.stock;
 const next=(s,p)=>p+(++s.serial);
@@ -1439,6 +1488,10 @@ function miner(s,n,b,dt){
 }
 function hauler(s,n,b,dt,isBank){
  if(!isBank&&!count(n.pack)&&haulWildBody(s,n,b,dt))return;
+ if(!isBank&&!storeRoom(s,b,'goods')){
+  const stuck=s.drops[n.task?.drop];if(stuck?.reserved===n.id)stuck.reserved=null;
+  if(n.task?.kind==='haul')n.task=null;return;
+ }
  const assigned=s.drops[n.task?.drop];
  const eligible=d=>!d.corpse&&d.ownerRole==null&&!d.ownerPerson&&!d.unclaimed&&d.flag===b.flag&&(!d.reserved||d.reserved===n.id)&&(isBank?d.pack.gold>0:things(d.pack).some(([k])=>k!=='gold'));
  if(count(n.pack)){
@@ -2808,6 +2861,7 @@ export function bodyCartViews(s,units=null){
  }
  return out;
 }
+export function canReadCartCargo(s,p,c){return alive(p)&&!p.ghost&&!!c&&(!c.driverRole||c.driverRole===p.role)&&canTakeDrop(s,p,c);}
 export function canReachBodyCart(s,p,c){
  if(!alive(p)||p.ghost||p.inside||houseLevel(p)||!c||c.driverRole&&c.driverRole!==p.role)return false;
  const at=bodyCartPose(c,c.driverRole?p:null);
@@ -2828,6 +2882,25 @@ function looseBodyCart(s,p,a,type){
  if(!canReachBodyCart(s,p,c))return msg(false,'Stand by a cart you are allowed to use.');
  if(!c.bodyIds)c.bodyIds=[];
  const parked=()=>(s.bodyCarts??={})[c.id]??=(c);
+ if(type==='cartStore'||type==='cartTake'){
+  if(!cappedCargo(s))return msg(false,'Item cargo is not enabled in this realm.');
+  const store=type==='cartStore',item=COMMODITIES.includes(a.item)?a.item:null;
+  if(!item)return msg(false,'Choose an item from the cart or your pack.');
+  const n=Number.isSafeInteger(a.qty)&&a.qty>0&&a.qty<=500?a.qty:1;
+  const live=parked(),cargo=live.cargo??={},from=store?p.pack:cargo,to=store?cargo:p.pack;
+  const space=store?(item==='gold'?Infinity:Math.max(0,CART_CARGO-cargoWeight(cargo))):packRoom(s,p,item);
+  if(!space)return store?msg(false,'The handcart is full.'):packFull();
+  const moved=shift(from,to,item,Math.min(space,n));
+  if(!moved)return msg(false,'None of that item is available to move.');
+  const qualities=live.cargoQualities??={},src=store?(p.quality??={}):qualities,dst=store?qualities:(p.quality??={});
+  if(src[item])dst[item]=Math.max(dst[item]??0,src[item]);
+  if(!from[item])delete src[item];
+  if(store){
+   if(!p.pack[item]&&p.weapon===item&&!gearEquippedItem(p,'weapon'))p.weapon=null;
+   if(!p.pack[item]&&p.armor===item&&!gearEquippedItem(p,'armor'))p.armor=null;
+  }
+  return msg(true,(store?'Loaded ':'Unloaded ')+moved+' '+display(item)+'.');
+ }
  if(type==='hitchBodyCart'){
   if(p.bodyCart===c.id){haltBodyCart(s,p);return msg(true,'Handcart set down.');}
   if(p.bodyCart||p.bodyCarry)return msg(false,'Set your current load down first.');
@@ -4838,6 +4911,7 @@ export function advanceRealmCombatMotion(s,seconds,active,role,path,budget){
 }
 export function advanceRealm(s,seconds,active=[1,2],frameDriven=false,moves=null){
  if(s.goblinBands===1)registerGoblinBandEvents(s,(kind,details)=>goblinBandJournal(s,kind,details));
+ const cargoBefore=cargoStoreSnapshot(s);
  beginBuildingQueries(s);
  try{
  for(let left=Math.max(0,seconds);left>1e-6;){
@@ -4913,7 +4987,7 @@ export function advanceRealm(s,seconds,active=[1,2],frameDriven=false,moves=null
   if(s.fx.length)s.fx=s.fx.filter(e=>e.t+1>s.time);
   if(duels)battleFields.delete(s);
  }
- }finally{endBuildingQueries(s);battleFields.delete(s);}
+ }finally{cargoStoreFinish(s,cargoBefore);endBuildingQueries(s);battleFields.delete(s);}
  return s;
 }
 const msg=(ok,message)=>({ok,message});
@@ -5597,6 +5671,22 @@ function dropHeldCorpse(s,p){
  delete p.bodyCarry;return msg(true,'Body placed at your feet.');
 }
 export function applyRealm(s,role,a){
+ if(!cappedCargo(s)||!s.players[role]||!a||typeof a!=='object')return applyRealmAction(s,role,a);
+ const p=s.players[role],before={...p.pack},used=playerCargo(p);
+ // Only actions that can change world stock need a complete census.
+ const stock=['dialogue','npcQuest','quest','industry','forge','market','cancel','party','visit','barter','shopCheckout'].includes(a.action)?cargoStoreSnapshot(s):null;
+ const result=applyRealmAction(s,role,a);
+ cargoStoreFinish(s,stock);
+ if(s.players[role]===p&&playerCargo(p)>Math.max(PLAYER_CARGO,used)){
+  const overflow=cargoSplit(p.pack,before,playerCargo(p)-Math.max(PLAYER_CARGO,used));
+  if(count(overflow)){
+   cargoOverflowPile(s,p,overflow,sector(s,p.x,p.y),'pack:'+p.id,p.quality);
+   if(result.ok)result.message=(result.message?result.message+' ':'')+'Your pack is full; excess was left in your belongings nearby.';
+  }
+ }
+ return result;
+}
+function applyRealmAction(s,role,a){
  if(!a||typeof a!=='object'||!s.players[role])return msg(false,'Invalid action.');
  const p=s.players[role],b=record(s.buildings,a.id),type=String(a.action??'');let err=null;
  if(['socialOffer','socialReply','socialKick','socialLeave','socialFactionPermission'].includes(type))return socialAction(s,p,a,type);
@@ -5621,6 +5711,7 @@ export function applyRealm(s,role,a){
  switch(type){
  case 'drawWell':{
   if(!canReachWell(s,p,b))return msg(false,'Stand beside an intact well, outdoors.');
+  if(!packRoom(s,p,'water'))return packFull();
   if(!drawWell(s,p,b))return msg(false,'This well has run dry. It needs nearby freshwater to recharge.');
   grant(s,p,2);eventPoint(s,'gather',p.x,p.y,b.x,b.y,null,'gather',true,'water');
   return msg(true,'Drew one Water from the well.');
@@ -5704,7 +5795,7 @@ export function applyRealm(s,role,a){
   }
   break;
  }
- case 'earth':err=alterGround(s,p,a);if(!err&&a.mode==='flatten')dialogue=msg(true,'Ground rounded to '+groundHeight(s,Math.floor(a.x)+.5,Math.floor(a.y)+.5).toFixed(1)+'.');break;
+ case 'earth':if(['dig','collectMaterial'].includes(a.mode)&&!packRoom(s,p,'dirt'))return packFull();err=alterGround(s,p,a);if(!err&&a.mode==='flatten')dialogue=msg(true,'Ground rounded to '+groundHeight(s,Math.floor(a.x)+.5,Math.floor(a.y)+.5).toFixed(1)+'.');break;
  case 'industry':{
   if(a.mode!=='recover'&&!canUseFactionService(s,p,b))return msg(false,'This faction has not given you Interaction permission.');
   const result=workshopAction(s,p,b,a);
@@ -5752,6 +5843,7 @@ export function applyRealm(s,role,a){
   dialogue=msg(true,'Construction cancelled. Recover the reserved materials at the site.');break;
  }
  case 'gather':{
+  if(!packRoom(s,p,'wood'))return packFull();
   const k=String(a.target),[x,y]=k.split(',').map(Number);
   const kind=/^-?\d+,-?\d+$/.test(k)&&distance(p,{x:x+.5,y:y+.5})<=1.7?nodeAt(s,x,y):null;
   err=houseLevel(p)?'Go downstairs to gather outdoor resources.':harvest(s,p,k,a.mode);
@@ -5770,7 +5862,9 @@ export function applyRealm(s,role,a){
   const from=type==='withdraw'?b.stock:p.pack,to=type==='withdraw'?p.pack:b.stock;
   const earmarked=b.type==='smith'&&owned?Object.entries(b.legacyOrders??{}).reduce((sum,[r,bag])=>sum+(Number(r)!==p.role?(bag[item]??0):0),0):0;
   const available=owned?Math.max(0,freeAt(s,b,item)-earmarked):Math.min(yourOrder,b.stock[item]??0);
-  const taken=shift(from,to,item,type==='withdraw'?Math.min(qty,available):qty);
+  const room=type==='withdraw'?packRoom(s,p,item):storeRoom(s,b,item);
+  if(!room)return type==='withdraw'?packFull():msg(false,'The storehouse is full.');
+  const taken=shift(from,to,item,Math.min(room,type==='withdraw'?Math.min(qty,available):qty));
   if(!taken){err='None available here, or it is reserved for an order.';break;}
   if(type==='withdraw'&&yourOrder){const bag=b.legacyOrders[p.role];add(bag,item,-Math.min(yourOrder,taken));if(!count(bag))delete b.legacyOrders[p.role];}
   if(type==='withdraw'&&b.qualities[item])p.quality[item]=b.qualities[item];
@@ -5786,12 +5880,13 @@ export function applyRealm(s,role,a){
   return msg(true,'Body carried. Press Attack to put it down, use the Field Menu, or bring it to a handcart.');
  }
  case 'dropCorpse':return dropHeldCorpse(s,p);
- case 'hitchBodyCart':case 'loadBodyCart':case 'unloadBodyCart':
+ case 'hitchBodyCart':case 'loadBodyCart':case 'unloadBodyCart':case 'cartStore':case 'cartTake':
   return looseBodyCart(s,p,a,type);
  case 'corpseLoot':case 'harvestCorpse':{
   const d=record(s.drops,a.id);
   if(!canReachCorpse(s,p,d))return msg(false,'Stand within reach of the body on the same floor to scavenge.');
   if(type==='harvestCorpse'){
+   if(!packRoom(s,p,'meat'))return packFull();
    if(d.corpse.meat<=0)return msg(false,'There is no meat to harvest.');
    d.corpse.meat--;add(p.pack,'meat',1);grant(s,p,2);
    eventPoint(s,'gather',p.x,p.y,d.x,d.y,d,'gather',true,'foliage');removeSpentCorpse(s,d);
@@ -5802,17 +5897,24 @@ export function applyRealm(s,role,a){
   if((!all&&!item)||!loot.some(([k])=>all||k===item))return msg(false,'That part of the inventory is already empty.');
   let taken=0;
   for(const [k,n] of loot)if(all||k===item){
-   taken+=shift(d.pack,p.pack,k,all||stack?n:qty);
-   if(d.qualities?.[k])p.quality[k]=Math.max(p.quality[k]??0,d.qualities[k]);
+   const moved=shift(d.pack,p.pack,k,Math.min(packRoom(s,p,k),all||stack?n:qty));taken+=moved;
+   if(moved&&d.qualities?.[k])p.quality[k]=Math.max(p.quality[k]??0,d.qualities[k]);
   }
-  removeSpentCorpse(s,d);return msg(taken>0,taken>0?'Moved loot into your inventory.':'There is no loot left.');
+  removeSpentCorpse(s,d);return taken?msg(true,'Moved loot into your inventory.'):packFull();
  }
  case 'pickup':{
   const d=record(s.drops,a.id);if(d?.corpse)return msg(false,'Open the body’s loot inventory first.');
   if(!d||d.reserved||!canReachDrop(s,p,d)){err='Walk to an unreserved pile.';break;}
   if(!canTakeDrop(s,p,d)){err='Those belongings are not yours to take.';break;}
-  for(const [k,n] of things(d.pack)){shift(d.pack,p.pack,k,n);if(d.qualities?.[k])p.quality[k]=d.qualities[k];}
-  delete s.drops[d.id];break;
+  let picked=0;
+  for(const [k,n] of things(d.pack)){
+   const moved=shift(d.pack,p.pack,k,Math.min(n,packRoom(s,p,k)));picked+=moved;
+   if(moved&&d.qualities?.[k])p.quality[k]=Math.max(p.quality[k]??0,d.qualities[k]);
+  }
+  if(!picked)return packFull();
+  if(!count(d.pack))delete s.drops[d.id];
+  else dialogue=msg(true,'Picked up '+picked+'; the rest stays here.');
+  break;
  }
  case 'drop':{
   if(!houseLevel(p)&&wetPlacementTile(s,Math.floor(p.x+.27),Math.floor(p.y))){err='Move onto dry ground before dropping supplies.';break;}
@@ -5848,7 +5950,8 @@ export function applyRealm(s,role,a){
   if(type==='gearCommission'&&!Object.values(s.people).some(n=>n.job===b.id&&n.hp>0&&n.settled)){
    err='No smith is assigned here. You can still make components yourself.';break;
   }
-  const result=type==='gearCommission'?gearForgeCommission(s,p,b,a.kind):type==='gearClaim'?gearClaimOrder(p,b,a):gearForgeAction(s,p,b,a);
+  if(type==='gearClaim'&&!packRoom(s,p,'gear'))return packFull();
+  const result=type==='gearCommission'?gearForgeCommission(s,p,b,a.kind):type==='gearClaim'?gearClaimOrder(p,b,a):gearForgeAction(s,p,b,a,net=>net<=packRoom(s,p,'gear'));
   if(!result.ok)err=result.message;
   else {if(result.xp)grant(s,p,result.xp);dialogue=msg(true,result.message);}
   break;
@@ -5883,6 +5986,7 @@ export function applyRealm(s,role,a){
  case 'ballista':{
   const g=record(s.ballistae,a.id);if(!g||g.role!==role||distance(g,p)>1.5){err='Stand beside your deployed ballista.';break;}
   if(a.mode==='pack'){
+   if(!packRoom(s,p,'ballista'))return packFull();
    if(g.gearItem)(p.gearItems??={})[g.gearItem.id]=g.gearItem;else add(p.pack,'ballista',1);
    delete s.ballistae[g.id];
   }else g.aim=!g.aim;
@@ -5914,9 +6018,9 @@ export function applyRealm(s,role,a){
  }
  case 'market-zone':
  case 'marketZone':return defineMarketZone(s,p,a.flag,a.points,canBuildProperty);
- case 'civicStallBuy':return buyCivicStall(s,p,a.id,a.item,civicApi);
- case 'tavernBuy':return buyTavernServing(s,p,b,a.item,civicApi);
- case 'civicSmithBuy':return buyCivicSmithGear(s,p,b,a.gear,civicApi);
+ case 'civicStallBuy':if(!packRoom(s,p,'goods'))return packFull();return buyCivicStall(s,p,a.id,a.item,civicApi);
+ case 'tavernBuy':if(!packRoom(s,p,'goods'))return packFull();return buyTavernServing(s,p,b,a.item,civicApi);
+ case 'civicSmithBuy':if(!packRoom(s,p,'gear'))return packFull();return buyCivicSmithGear(s,p,b,a.gear,civicApi);
  case 'wall':err=planWall(s,p,a);break;
  case 'market':
   if(!near()||b.type!=='market'||!canInteractProperty(s,p,b))err='Visit your settlement market to dispatch a caravan.';
@@ -5934,11 +6038,12 @@ export function applyRealm(s,role,a){
   if(!q||distance(p,q)>4){err='Walk into the settlement.';break;}
   err=quest(s,p,touchSite(s,q),a);break;
  }
- case 'shopCheckout':return checkoutRealmShop(s,p,a,realmTradePrice);
+ case 'shopCheckout':return checkoutRealmShop(s,p,a,realmTradePrice,net=>net<=packRoom(s,p,'goods'));
  case 'barter':{
   if(item==='lockpick'&&s.localDialogue){err='Buy lockpicks from a stocked market stall.';break;}
   const q=record(s.known,a.id);
   if(!q||(s.directed?!(p.inside&&s.buildings[p.inside]?.type==='market'&&s.buildings[p.inside]?.flag===stewardData(s).towns[q.id]?.flag):distance(p,q)>4)||!item||item==='gold'){err='Visit the trading post.';break;}
+  if(a.mode==='buy'&&qty>packRoom(s,p,item))return packFull();
   const buy=a.mode==='buy', from=buy?q.stock:p.pack,to=buy?p.pack:q.stock;
   const rate=realmTradePrice(s,item,buy?'buy':'sell');
   if(!has(from,{[item]:qty})||!has(to,{gold:rate*qty})){err='Not enough stock or gold.';break;}

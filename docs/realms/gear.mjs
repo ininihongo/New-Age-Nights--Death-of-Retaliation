@@ -138,13 +138,15 @@ function gearId(s){
 }
 const gearBad=error=>({ok:false,message:error});
 const gearGood=(message,xp=0)=>({ok:true,message,xp});
-export function gearForgeAction(s,p,b,a){
+export function gearForgeAction(s,p,b,a,canFit=()=>true){
  if(a.action==='gearPart'){
   const part=gearOwn(GEAR_PARTS,a.part);if(!part)return gearBad('Choose a valid component.');
   if(Object.keys(p.gearParts??{}).length>=GEAR_PART_LIMIT)return gearBad('Assemble some components before making more.');
   const cost=a.material==='refined'?gearRefinedPartCost(a.part):part.cost;
   if(!cost)return gearBad('That component has no refined-material recipe.');
-  if(!gearPay(p,realmCost(s,cost,'gearCost')))return gearBad('Your pack lacks the materials for this component.');
+  const materials=realmCost(s,cost,'gearCost');
+  if(!canFit(1-Object.entries(materials).reduce((n,[k,q])=>n+(k==='gold'?0:q),0)))return gearBad('Make room in your pack first.');
+  if(!gearPay(p,materials))return gearBad('Your pack lacks the materials for this component.');
   const rank=gearCraftRank(p,a.part),id=gearId(s);
   const rarity=partRarity(rank,gearRoll(s,s.serial,a.part,612));
   const entry=generateGearPart(a.part,rarity,gearRoll(s,s.serial,a.part,621),id);
@@ -166,7 +168,9 @@ export function gearForgeAction(s,p,b,a){
  if(a.action==='gearRune'){
   const rune=gearOwn(GEAR_RUNES,a.rune);if(!rune)return gearBad('Choose a rune to inscribe.');
   if((p.gearRunes?.[a.rune]??0)>=40)return gearBad('You already have forty of this rune.');
-  if(!gearPay(p,realmCost(s,rune.cost,'gearCost')))return gearBad('Your pack lacks the materials for this rune.');
+  const materials=realmCost(s,rune.cost,'gearCost');
+  if(!canFit(1-Object.entries(materials).reduce((n,[k,q])=>n+(k==='gold'?0:q),0)))return gearBad('Make room in your pack first.');
+  if(!gearPay(p,materials))return gearBad('Your pack lacks the materials for this rune.');
   const runes=p.gearRunes??={};runes[a.rune]=(runes[a.rune]??0)+1;
   return gearGood(rune.name+' inscribed.',4);
  }
