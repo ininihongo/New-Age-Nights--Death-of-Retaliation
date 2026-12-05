@@ -2,6 +2,13 @@ import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {mkdtempSync,rmSync} from 'node:fs';
 import {createServer} from 'node:net';
+import {DatabaseSync} from 'node:sqlite';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+const load=path=>import(pathToFileURL(resolve(path)));
+const {unwrapLocalState}=await load('worker/local-transfer.mjs');
+const {blocked}=await load('public/realms/sim.mjs');
+const {gradeAllows,roadAt,wetPlacementTile}=await load('public/realms/world.mjs');
 
 const state=mkdtempSync('/tmp/nan-talk-'),listener=createServer(),pause=ms=>new Promise(r=>setTimeout(r,ms));
 await new Promise(r=>listener.listen(0,'127.0.0.1',r));const port=listener.address().port,url='http://127.0.0.1:'+port;
@@ -24,6 +31,26 @@ try {
  const {room,token}=invite.result;
  const join=await request({action:'partyJoin',room,token,name:'Touch guest'},guest);assert(join.result.ok,join.error??join.result.message);
  const visitor=a=>request({...a,room},guest);
+ // The live host creates random worlds. Compare speeds on one traversable
+ // surface, not across a cliff, footpath or river bank at an arbitrary spawn.
+ const db=new DatabaseSync(state+'/worlds.sqlite');
+ try{
+  const q=unwrapLocalState(db.prepare('SELECT state FROM rooms WHERE id=?').get(room).state),s=q.world;
+  s.foes={};s.people={};s.buildings={};s.roads={};s.roadLines={};s.footpaths={};
+  const p=s.players[2];
+  let course=null;
+  for(let y=-14;y<=14&&!course;y++)for(let x=-14;x<=14;x++){
+   const a={...p,x:x+.25,y:y+.5,inside:null,houseHeight:0,houseRamp:null,rest:null,goal:null,guardHeld:false,stamina:100};
+   const finish=x+.82;
+   if(!wetPlacementTile(s,x,y)&&!roadAt(s,x,y)&&gradeAllows(s,a.x,a.y,finish,a.y)&&
+     [a.x,x+.42,x+.58,finish].every(u=>!blocked(s,u,a.y))){
+    course=a;break;
+   }
+  }
+  assert(course,'find an open test course in the random realm');
+  Object.assign(p,course);
+  db.prepare('UPDATE rooms SET revision=revision+1,state=? WHERE id=?').run(JSON.stringify(q),room);
+ }finally{db.close();}
  await visitor({action:'status'});await owner({action:'status'});
  const before=await owner({action:'status'});
  assert.equal(before.world.sprintVersion,1);
