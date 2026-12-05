@@ -13,6 +13,55 @@ export function cleanRealmSpeech(raw){
 export function realmSpeechDuration(text){
  return Math.min(10_000,500*speechUnits(text.replace(/\s/gu,'')).length);
 }
+
+const REALM_HEARING_MAX=24,REALM_HEARING_CLEAR=6,REALM_HEARING_MUFFLED=18;
+const HEARD_HISTORY_MS=5*60_000,HEARD_HISTORY_LIMIT=24;
+const muffledGlyphs='#*&@!$%^';
+export function realmHearingClarity(distance){
+ if(!Number.isFinite(distance)||distance>=REALM_HEARING_MAX)return null;
+ if(distance<=REALM_HEARING_CLEAR)return 100;
+ return Math.max(0,Math.floor(100*(REALM_HEARING_MUFFLED-distance)/(REALM_HEARING_MUFFLED-REALM_HEARING_CLEAR)));
+}
+// This is applied by the host before serialization. Unheard letters are
+// never put in the listener's packet. Thresholds depend on the event and
+// position, not the letter, so moving makes individual letters clear in a
+// consistent order without sending replacement masks or hidden text.
+export function maskRealmSpeech(text,id,clarity){
+ if(clarity>=100)return text;
+ return speechUnits(text).map((unit,i)=>{
+  if(/^\s+$/u.test(unit))return unit;
+  let code=(Math.imul(id+1,0x9e3779b1)^Math.imul(i+1,0x85ebca77))>>>0;
+  code=Math.imul(code^(code>>>16),0x7feb352d);code=Math.imul(code^(code>>>15),0x846ca68b);
+  code=(code^(code>>>16))>>>0;
+  return code%100<clarity?unit:muffledGlyphs[(code>>>8)%muffledGlyphs.length];
+ }).join('');
+}
+export function createRealmHearingLog(){
+ const heard=new Map();
+ let serial=0;
+ const prune=now=>{
+  for(const [id,q] of heard)if(now-q.at>=HEARD_HISTORY_MS){heard.delete(id);serial++;}
+ };
+ return {
+  get version(){return serial;},
+  clear(){if(heard.size){heard.clear();serial++;}},
+  read(now){prune(now);return [...heard.values()].reverse();},
+  receive(payload,now,self,nameFor){
+   prune(now);
+   for(const q of payload??[]){
+    if(!q||!Number.isSafeInteger(q.id)||typeof q.speaker!=='string'||q.speaker===self||
+      typeof q.text!=='string'||q.text.length>1000||!(q.end>0))continue;
+    const clarity=Number.isFinite(q.clarity)?Math.max(0,Math.min(100,q.clarity)):100;
+    const prior=heard.get(q.id);
+    if(prior&&clarity<=prior.clarity)continue;
+    if(!prior&&heard.size>=HEARD_HISTORY_LIMIT)heard.delete(heard.keys().next().value);
+    heard.set(q.id,{id:q.id,text:q.text,clarity,at:prior?.at??now,name:prior?.name??nameFor(q.speaker)??'Unknown voice'});
+    serial++;
+   }
+  }
+ };
+}
+
 export function createRealmSpeechStore(){
  const rooms=new Map();let serial=0;
  function prune(r,now){
@@ -47,7 +96,12 @@ export function createRealmSpeechStore(){
   view(room,now,visible=()=>true){
    const r=rooms.get(room);if(!r)return [];
    prune(r,now);
-   return r.rows.filter(q=>visible(q.speaker)).map(q=>({id:q.id,speaker:q.speaker,text:q.text,hold:q.hold-now,end:q.end-now}));
+   return r.rows.flatMap(q=>{
+    const heard=visible(q.speaker);
+    if(heard===false||heard==null)return [];
+    const clarity=typeof heard==='number'&&Number.isFinite(heard)?Math.max(0,Math.min(100,heard)):100;
+    return [{id:q.id,speaker:q.speaker,text:maskRealmSpeech(q.text,q.id,clarity),clarity,hold:q.hold-now,end:q.end-now}];
+   });
   }
  };
 }
@@ -60,7 +114,7 @@ export function createRealmSpeechOverlay(layer){
    if(!q||!Number.isSafeInteger(q.id)||typeof q.speaker!=='string'||typeof q.text!=='string'||
       !Number.isFinite(q.hold)||!Number.isFinite(q.end)||q.end<=0)return [];
    const previous=prior.get(q.id);
-   return [previous??{...q,hold:now+q.hold,end:now+q.end}];
+   return [previous?{...previous,text:q.text}:{...q,hold:now+q.hold,end:now+q.end}];
   });
  }
  return {
@@ -96,6 +150,7 @@ export function createRealmSpeechOverlay(layer){
       b=layer.ownerDocument.createElement('div');b.className='speech-bubble';b.dir='auto';b.textContent=q.text;
       g.stack.append(b);g.bubbles.set(q.id,b);
      }
+     if(b.textContent!==q.text)b.textContent=q.text;
      b.style.opacity=now<=q.hold?'1':String(Math.max(0,(q.end-now)/SPEECH_FADE_MS));
     }
    }

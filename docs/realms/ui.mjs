@@ -8,7 +8,7 @@ import {installReleaseNotices} from './release-notices.mjs';
 import {createRealmHover} from './hover-card.mjs';
 import {realmControlCard,realmWorldCard} from './field-guide.mjs';
 import {factionVisuals,playerFactionStyle,playerFactionKey,cleanFactionName,cleanFactionColor} from './factions.mjs';
-import {SPEECH_LIMIT,cleanRealmSpeech,createRealmSpeechStore,createRealmSpeechOverlay} from './speech.mjs';
+import {SPEECH_LIMIT,cleanRealmSpeech,createRealmSpeechStore,createRealmSpeechOverlay,createRealmHearingLog} from './speech.mjs';
 import {unlockedMoves,metersHTML,presentAbilities} from './hud-ui.mjs';
 import {distanceFog,fogShown} from './distance-fog.mjs';
 import {attachTouchControls,touchFacingBearing,touchTravelBearing} from './touch.mjs';
@@ -116,6 +116,31 @@ let selected=null,placing=null,army=null,keys=new Set(),noticeUntil=0,dialogCont
 const interpolated=new Map(),cam={x:0,y:0,w:800,h:530,f:.64,scale:24};
 const me=()=>s.players[role];
 const overheadSpeech=createRealmSpeechOverlay($('speechLayer'));
+const heardSpeech=createRealmHearingLog();
+function renderHeardNearby(now=performance.now()){
+ const list=$('heardNearby');if(!list||dialogContext?.which!=='talk'||!$('dialog').open)return;
+ const heard=heardSpeech.read(now);
+ if(list.dataset.version===String(heardSpeech.version))return;
+ list.dataset.version=String(heardSpeech.version);
+ const doc=list.ownerDocument,rows=heard.map(q=>{
+  const li=doc.createElement('li'),from=doc.createElement('strong'),line=doc.createElement('span');
+  from.textContent=q.name+(q.clarity===0?' · too far to make out':q.clarity<100?' · muffled':'');
+  line.textContent=q.text;line.dir='auto';li.append(from,line);return li;
+ });
+ list.replaceChildren(...rows);
+ $('heardNearbyEmpty').hidden=rows.length>0;
+}
+function receiveNearbySpeech(payload,now=performance.now()){
+ overheadSpeech.receive(payload,now);
+ heardSpeech.receive(payload,now,me().id,id=>Object.values(s.players).find(p=>p.id===id)?.name);
+ renderHeardNearby(now);
+}
+function clearTalkDraft(){
+ const input=$('talkInput'),status=$('talkStatus');
+ if(input)input.value='';
+ if(status)status.textContent='';
+}
+
 const soloSpeech=createRealmSpeechStore();
 let soloSpeechRoom=0;
 function drawPlayerSpeech(t){
@@ -167,7 +192,6 @@ function receive(v,a={}){
   return false;
  }
  if(v.party)party=v.party;
- if(Array.isArray(v.speech))overheadSpeech.receive(v.speech,performance.now());
  if(v.world||v.patch){
   const wasResting=!!me().rest;
   const t=s.time,lives=new Map(Object.values(s.players).map(p=>[p.id,p.life??0]));
@@ -217,6 +241,7 @@ function receive(v,a={}){
    if(!me().goal&&a.action==='move'&&!v.result?.ok)clickPrediction=null;
   }
  }
+ if(Array.isArray(v.speech))receiveNearbySpeech(v.speech);
  if(v.socialView){
   s.socialView=v.socialView;socialPeers=v.socialPeers??{};
   const badge=$('friendsMenu'),count=v.socialView.incoming.length;
@@ -617,7 +642,7 @@ function interactiveMenu(open=false,focus=false){
 }
 function playLayout(){
  document.body.dataset.playing=String(!!mode);layoutEditor.sync();
- overheadSpeech.clear();if(mode==='solo')soloSpeechRoom++;
+ overheadSpeech.clear();heardSpeech.clear();if(mode==='solo')soloSpeechRoom++;
  if(mode!=='live')$('friendsMenu').hidden=true;else $('friendsMenu').hidden=!s.socialView;
  if(!mode){layoutEditor.lock();interactiveMenu();}
 }
@@ -642,7 +667,7 @@ familyMenu.onclick=()=>{if(mode)open('familyTree');};
 function openTalk(){
  if(!mode)return;
  if(mode==='live'&&!SELF){hint('Talk is available on the dedicated host.');return;}
- open('talk');
+ open('talk');clearTalkDraft();renderHeardNearby();
  $('talkInput')?.focus({preventScroll:true});
 }
 $('talk').onclick=openTalk;
@@ -692,7 +717,7 @@ function open(which,context=null,back=false,restore=null){
 }
 $('close').onclick=()=>$('dialog').close();
 $('dialog').addEventListener('cancel',e=>{if(layoutEditor.active()){e.preventDefault();layoutEditor.lock();}else if(dialogContext?.which==='fallen')e.preventDefault();});
-$('dialog').addEventListener('close',()=>{if($('dialog').open)return;endTalk();dialogContext=null;canvas.focus({preventScroll:true});});
+$('dialog').addEventListener('close',()=>{if($('dialog').open)return;clearTalkDraft();endTalk();dialogContext=null;canvas.focus({preventScroll:true});});
 function commands(){
  for(const el of document.querySelectorAll('[data-kind]'))el.setAttribute('aria-pressed',el.dataset.kind===army?'true':'false');
  for(const el of document.querySelectorAll('[data-order]'))el.disabled=!army;
@@ -1799,7 +1824,8 @@ function body(){
  if(which==='gameOptions')out=gameOptionsPanel();
  if(which==='connections')out=connectionsPanel();
  if(which==='talk')out='<form id="talkForm" class="talk-compose" autocomplete="off"><input id="talkInput" name="message" maxlength="360" enterkeyhint="send" aria-label="Message" placeholder="Say something…" required><button class="prim" type="submit">Send</button></form>'+
-  '<p id="talkStatus" class="talk-status dim" role="status"></p>';
+  '<p id="talkStatus" class="talk-status dim" role="status"></p>'+
+  '<section class="heard-nearby" aria-labelledby="heardNearbyTitle"><h3 id="heardNearbyTitle">Recently heard</h3><p id="heardNearbyEmpty" class="dim">Nothing heard nearby yet.</p><ol id="heardNearby" tabindex="0" aria-label="Recent nearby speech"></ol></section>';
  if(which==='chronicle')out=s.log.length?'<ol class="chronicle-list">'+s.log.slice(-20).reverse().map(v=>'<li>'+esc(v.text)+'</li>').join('')+'</ol>':'<p>No events yet.</p>';
  if(which==='party')out=partyPanel(party,s,role,mode==='solo',false,true)+(SELF&&mode&&role===2?hubSettings():'')+(createdPartyLink?'<p>Invite link: <input aria-label="Generated invite" id="createdPartyLink" readonly value="'+esc(createdPartyLink)+'"></p>':'');
  if(which==='lockedDoor'){
@@ -2646,7 +2672,9 @@ function nearbyResidentReport(){
     return r.kind==='counsel'&&!!n.advisor||r.kind==='favor'&&n.royalFavor?.offered&&n.royalFavor.role===role&&n.royalFavor.expiry>s.time;
    });
 }
+let heardRefreshAt=0;
 function frame(t){
+ if(dialogContext?.which==='talk'&&t>=heardRefreshAt){heardRefreshAt=t+1000;renderHeardNearby(t);}
  const real=Math.max(0,t-prev),dt=Math.min(.05,real*.001);prev=t;
  if(talkSession&&$('dialog').open&&!document.hidden&&t>=talkPingAfter){
   talkPingAfter=t+12000;void action({action:'keepSpeak',id:talkSession},true);

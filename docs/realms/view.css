@@ -362,3 +362,10 @@ html[data-pad-nav="true"] .minimal-shell :is(dialog,#gameMenu,#lobby) :is(button
 .family-end-actions{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.8rem}
 .family-end-actions button{min-height:44px}
 .family-end-status,.family-empty{color:#cecabd}
+
+.minimal-shell .heard-nearby{margin-top:1rem;border-top:1px solid #a68a574d;padding-top:.65rem}
+.minimal-shell .heard-nearby h3{margin:0 0 .4rem}
+.minimal-shell .heard-nearby ol{max-height:min(30vh,16rem);overflow-y:auto;overscroll-behavior:contain;padding:0 .2rem 0 0;margin:.35rem 0 0;list-style:none}
+.minimal-shell .heard-nearby li{padding:.35rem .45rem;border-bottom:1px solid #a68a5740;overflow-wrap:anywhere}
+.minimal-shell .heard-nearby li strong,.minimal-shell .heard-nearby li span{display:block}
+.minimal-shell .heard-nearby li strong{font-size:.82em;color:#dcc28e}
