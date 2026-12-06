@@ -1,3 +1,4 @@
+import {paintFootSplashes} from './foot-splash.mjs';
 import {hostileRankLabel,isWildPackAlpha} from './wildlife.mjs';
 import {createTerrainRoadPainter,roadFinish} from './road-surfaces.mjs';
 import {factionVisuals} from './factions.mjs';
@@ -979,7 +980,7 @@ export function createRealm3d(canvas){
   }
   return true;
  };
- return {available:ready,draw(ctx,s,p,cam,selection,units,t,combatTime=s.time,hudless=false){
+ return {available:ready,draw(ctx,s,p,cam,selection,units,t,combatTime=s.time,hudless=false,footsteps=[]){
   if(!ready())return false;
   const eye={...p,...units.get(p.id)},c=realmClimate(s),heraldry=factionVisuals(s);
   cam.h3=cam.fp?realmVisualHeight(s,eye,.80):reliefCenter(s,cam,eye);
@@ -1142,6 +1143,20 @@ export function createRealm3d(canvas){
     if(visible({x,y}))addWorldProp(scene,s.retribution&&tile===job.tiles[job.i]?'construction':'stakes',{x,y,radius:.43},reliefHeight(s,x,y));
    }
   }
+  // World geometry keeps the spray behind nearer bodies and scenery.
+  const splashTint=(alpha,bright)=>{
+   const t=Math.round(Math.max(0,Math.min(1,alpha))*12)/12;
+   return '#'+[bright?102:71,bright?169:139,bright?188:158].map((a,i)=>Math.round(a+([236,252,255][i]-a)*t).toString(16).padStart(2,'0')).join('');
+  };
+  paintFootSplashes(s,footsteps,visible,cam.mist?.mode==='low'||backend.kind!=='webgl',
+   (a,b,alpha)=>{
+    const dx=b[0]-a[0],dy=b[1]-a[1],m=.019*alpha/Math.max(.001,Math.hypot(dx,dy)),u=dy*m,v=-dx*m;
+    scene.quad([a[0]-u,a[1]-v,a[2]],[b[0]-u,b[1]-v,b[2]],[b[0]+u,b[1]+v,b[2]],[a[0]+u,a[1]+v,a[2]],splashTint(alpha,false));
+   },
+   ([x,y,z],lift,alpha,size)=>{
+    const r=size*(.3+alpha*.7),top=[x,y,z+r*1.7],rim=[[x+r,y,z],[x,y+r,z],[x-r,y,z],[x,y-r,z]],color=splashTint(alpha,true);
+    for(let i=0;i<4;i++)scene.tri(rim[i],rim[(i+1)%4],top,color);
+   });
   const darkness=realmNightShade(s,combatTime);
   if(!backend.render(cam,scene,c,darkness,ctx,t,reliefVertical(s)))return false;
   canvas.dataset.backend=backend.kind;

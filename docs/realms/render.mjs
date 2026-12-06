@@ -1,3 +1,4 @@
+import {paintFootSplashes} from './foot-splash.mjs';
 import {roadFinish,classicRoadStroke,classicRoadJoint} from './road-surfaces.mjs';
 import {factionVisuals} from './factions.mjs';
 import {impactSpace} from "./impact-audio.mjs";
@@ -849,7 +850,7 @@ export function drawClassicBridge(ctx,{x,y,kind,width,edges,hue},X,Y,z){
   classicRoadStroke(ctx,cx,cy,X(e.x),Y(e.y),e.width,roadFinish(kind,'town'),z,true);
  }
 }
-export function drawRealm(canvas,ctx,s,p,cam,selection,units,time,combatTime=s.time,hudless=false){
+export function drawRealm(canvas,ctx,s,p,cam,selection,units,time,combatTime=s.time,hudless=false,footsteps=[]){
  if(hinges.size>Object.keys(s.buildings).length+50)hinges.clear();
 
  const width=cam.w,height=cam.h,z=cam.scale;
@@ -858,6 +859,14 @@ export function drawRealm(canvas,ctx,s,p,cam,selection,units,time,combatTime=s.t
  const c=realmClimate(s);
  const heraldry=factionVisuals(s),atlas=drawCachedMap(canvas,ctx,s,p,cam,c,heraldry);
  drawMovingWater(canvas,ctx,s,p,cam,time,atlas);
+ if(footsteps.length){
+  ctx.save();
+  paintFootSplashes(s,footsteps,q=>q.x>=x0&&q.x<=x1&&q.y>=y0&&q.y<=y1&&fogShown(cam.mist,q.x,q.y,1)&&explored(p,q.x,q.y),
+   cam.mist?.mode==='low',
+   (a,b,alpha)=>{ctx.globalAlpha=alpha*.67;stroke(ctx,X(a[0]),Y(a[1]),X(b[0]),Y(b[1]),'#d6f7f8',Math.max(.8,z*.037));},
+   (a,lift,alpha,size)=>{ctx.globalAlpha=alpha;dot(ctx,X(a[0]),Y(a[1])-lift*z*.6,Math.max(.85,z*size),'#e7fbff');});
+  ctx.restore();
+ }
  for(const bridge of atlas?.bridges??[])if(bridge.x>x0&&bridge.x<x1&&bridge.y>y0&&bridge.y<y1&&fogShown(cam.mist,bridge.x,bridge.y,2))
   drawClassicBridge(ctx,bridge,X,Y,z);
  if(atlas?.falls.length){
