@@ -24,6 +24,10 @@ if(mode==='test'){
  execFileSync('unzip',['-q',zip,'-d',temp],{stdio:'inherit'});
  execFileSync(process.execPath,[join(app,'worker','local-host.mjs'),'--validate-release'],{cwd:app,stdio:'inherit',timeout:15000});
  if(c.sequence>=99){
+  // The signed host serves an explicit asset manifest, not every public file.
+  // Do not sign a build whose lobby imports an unserved render dependency.
+  const bundle=readFileSync(join(app,'dist','server','index.js'),'utf8');
+  if(!bundle.includes('"/realms/foot-splash.mjs":{"content":'))throw Error('The host does not serve the footstep effects module.');
   const test=join(root,'on-going work','098-wading-splashes','test-foot-splashes.mjs');
   for(const realm of [join(root,'docs','realms'),join(app,'public','realms')])
    execFileSync(process.execPath,[test,realm],{cwd:app,stdio:'inherit',timeout:20000});
