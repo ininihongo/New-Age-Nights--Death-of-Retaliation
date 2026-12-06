@@ -6,7 +6,7 @@ const label=n=>String(n).padStart(3,'0');
 const positive=n=>Number.isInteger(n)&&n>0&&n<=9999;
 function cleanText(v,n){return typeof v==='string'&&v.length<=n?v.trim():'';}
 export function validateReleaseNotice(data){
- if(!positive(data?.version)||!Array.isArray(data.patches)||!data.patches.length||data.patches.length>50)return null;
+ if(!positive(data?.version)||!Array.isArray(data.patches)||!data.patches.length||data.patches.length>128)return null;
  const patches=[],seen=new Set();
  for(const row of data.patches){
   const title=cleanText(row?.title,120);
