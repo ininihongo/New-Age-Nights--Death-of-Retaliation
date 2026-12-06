@@ -1573,6 +1573,21 @@ export function wetPlacementTile(s,x,y){
  if(waterTile(t)||looseWaterAt(s,x,y)>0||(s.waterFeeds?.[cellKey(x,y)]??0)>0)return true;
  return t==='sand'&&tidalCell(s,x,y,t)&&groundHeight(s,x+.5,y+.5)<.10*realmOption(s,'tideStrength');
 }
+// Surveyed channels and the intertidal band remain protected. For
+// inland surface water, use depth rather than the existence of one packet.
+// Thin runoff is all but invisible, and must not invalidate a dry-looking lot.
+export function foundationWaterAt(s,x,y){
+ x=Math.floor(x);y=Math.floor(y);
+ const kind=terrain(s,x,y);
+ if(kind==='ocean')return 'mapped ocean';
+ if(kind==='river')return 'a mapped river channel';
+ if(kind==='sand'&&tidalCell(s,x,y,kind)&&groundHeight(s,x+.5,y+.5)<.10*realmOption(s,'tideStrength'))return 'tidal shore';
+ const key=cellKey(x,y),loose=looseWaterAt(s,x,y);
+ if(loose*waterUnitHeight(s)<.05-1e-9&&!(s.waterFeeds?.[key]>0))return null;
+ const bed=groundHeight(s,x+.5,y+.5);
+ const depth=(waterSurfaceLevel(s,x,y,bed,kind,false)??bed)-bed;
+ return depth>=.05-1e-9?'standing water ('+depth.toFixed(2)+' deep)':null;
+}
 export function wetPlacementFootprint(s,x,y,r){
  for(let v=Math.floor(y-r);v<=Math.floor(y+r);v++)for(let u=Math.floor(x-r);u<=Math.floor(x+r);u++){
   const a=x-Math.max(u,Math.min(u+1,x)),b=y-Math.max(v,Math.min(v+1,y));
@@ -2046,7 +2061,7 @@ export function annexWorld(host,source){
     if(Number.isFinite(v.x0)&&Number.isFinite(v.y0)){v.x0+=dx;v.y0+=dy;}
     clock(v,['mealUntil','workAt','socialAt','nextHit','lastVisit','nextRefresh','guardUntil','wardUntil']);
     if(v.buffs)clock(v.buffs,Object.keys(v.buffs));
-    delete v.nav;delete v.tread;delete v.combat;delete v.combatCue;delete v.construction;delete v.watchRecruit;
+    delete v.nav;delete v.tread;delete v.goblinResolve;delete v.combat;delete v.combatCue;delete v.construction;delete v.watchRecruit;
     const roadTask=v.task?.kind==='road'?name(v.task.road??v.task.id):null;
     if(roadTask){if(v.task.road)v.task.road=roadTask;else v.task.id=roadTask;}
     else v.task=null;

@@ -16,7 +16,7 @@ import {advanceWeatherEvents} from './weather.mjs';
 import {industryRawStock,produceMarketGoods,workshopAction,INDUSTRY_FOOD,REALM_FORAGE,industryStation,industryRecipes,INDUSTRY_RECIPES} from './industry.mjs';
 import {checkoutRealmShop} from './shop.mjs';
 import {radioContext,radioScript,radioMutation} from './radio.mjs';
-import {updateMeadowGrass,realmSettlementSpacing,surveySettlementConnector,DAY,REALM_FLORA,realmClockPace,realmCalendarTime,realmDayLength,realmClimate,realmPlantWeather,retimeRealmCalendar,realmOption,realmCost,SIDE,cellKey,chunkAt,distance,hash,terrain,nodeAt,resourceAt,resourceNodeAt,resourceSetback,RESOURCE_VERGE,curvingTrail,waterTile,nearSites,sitesFor,costTile,roadAt,roadTier,roadLinked,roadPace,roadBridgeAt,roadSurfaceHeight,gradeAllows,npcBridgeStep,wetPlacementTile,wetPlacementFootprint,addRoadLink,existingRoads,wallRun,wallBlocks,wallContactAt,trail,groundHeight,plateDisplacement,foundationFootprint,waterAt,waterSurfaceLevel,consumeNativeWater,marineWaterAt,returnOceanWater,markWaterChanged,looseWaterAt,voxelType,VOXEL_HEIGHT,waterCapacity,surfaceAt,plateField,geologyBase,geologyAt,GEOLOGY_FAULT_LIMIT,beginBuildingQueries,endBuildingQueries,resetBuildingQueries,nearbyBuildings,sameRealmLand,realmLocalCoordinates} from './world.mjs';
+import {updateMeadowGrass,realmSettlementSpacing,surveySettlementConnector,DAY,REALM_FLORA,realmClockPace,realmCalendarTime,realmDayLength,realmClimate,realmPlantWeather,retimeRealmCalendar,realmOption,realmCost,SIDE,cellKey,chunkAt,distance,hash,terrain,nodeAt,resourceAt,resourceNodeAt,resourceSetback,RESOURCE_VERGE,curvingTrail,waterTile,nearSites,sitesFor,costTile,roadAt,roadTier,roadLinked,roadPace,roadBridgeAt,roadSurfaceHeight,gradeAllows,npcBridgeStep,wetPlacementTile,wetPlacementFootprint,foundationWaterAt,addRoadLink,existingRoads,wallRun,wallBlocks,wallContactAt,trail,groundHeight,plateDisplacement,foundationFootprint,waterAt,waterSurfaceLevel,consumeNativeWater,marineWaterAt,returnOceanWater,markWaterChanged,looseWaterAt,voxelType,VOXEL_HEIGHT,waterCapacity,surfaceAt,plateField,geologyBase,geologyAt,GEOLOGY_FAULT_LIMIT,beginBuildingQueries,endBuildingQueries,resetBuildingQueries,nearbyBuildings,sameRealmLand,realmLocalCoordinates} from './world.mjs';
 import {initializeSteadyWater,advanceLiquidWindow,wakeVoxel,wakeVoxelEdit,wakeVoxelFault,writeVoxelSolid,placeLooseWater,refillRiverIntake,tickVoxelTerrain,advanceVoxelWaves,advanceTidalWater,noticeVoxelSources,VOXEL_HAND_LIMIT,VOXEL_EDIT_MAX} from './voxels.mjs';
 import {stewardData,noteWorld,persona,pushReport,directorOverview,validateJob,jobFromWords,WORLD_JOBS,PLANT_LOOP,EVENT_PLANS,planEvent,finishEvent,eventStage,visibleTownSeeds,hubQuestOffers,REPORT_RANGE} from './campaign.mjs';
 import {STATS,WEAPONS,GEAR,REALM_SPELLS,COMMODITIES,BUILD,structureLabor,HOUSING,JOBS,MILITARY,display,itemPrice} from './rules.mjs';
@@ -1116,7 +1116,17 @@ function nearSiteWork(s,n,j,radius=1.7){
  return !s.retribution||gradeAllows(s,n.x,n.y,j.x,j.y)||j.waterWork;
 }
 
-const wetBuildingFootprint=(s,x,y,r)=>wetPlacementFootprint(s,x,y,r*1.09+.05);
+function buildingWaterError(s,x,y,r){
+ const reach=r*1.09+.05;
+ for(let v=Math.floor(y-reach);v<=Math.floor(y+reach);v++)for(let u=Math.floor(x-reach);u<=Math.floor(x+reach);u++){
+  const a=x-Math.max(u,Math.min(u+1,x)),b=y-Math.max(v,Math.min(v+1,y));
+  if(a*a+b*b>reach*reach+1e-9)continue;
+  const water=foundationWaterAt(s,u,v);
+  if(water)return 'Foundation blocked by '+water+' at tile '+u+', '+v+(water.startsWith('standing water')?'. Drain the tile or choose dry ground.':'. Choose dry ground outside the waterway.');
+ }
+ return null;
+}
+const wetBuildingFootprint=(s,x,y,r)=>!!buildingWaterError(s,x,y,r);
 function plotSiteError(s,p,type,x,y,project=null){
  const def=record(BUILD,type);
  if(!def||!Number.isFinite(x+y)||Math.abs(x)>1e8||Math.abs(y)>1e8||!project&&distance(p,{x,y})>7)return 'Choose a building site within seven tiles.';
@@ -1124,7 +1134,7 @@ function plotSiteError(s,p,type,x,y,project=null){
  const flag=sector(s,x,y);
  if(project&&(flag??null)!==project.flag)return 'The lot changed ownership before the work finished.';
  if(s.directed&&flag&&!canBuildProperty(s,p,s.buildings[flag]))return 'Another faction owns this land.';
- if(wetBuildingFootprint(s,x,y,def[2]))return 'The entire building footprint must be on dry land.';
+ const water=buildingWaterError(s,x,y,def[2]);if(water)return water;
  const foundation=s.directed?foundationFootprint(s,x,y,def[2]):null;
  if(foundation&&!foundation.flat)return foundationAdvice(foundation);
  if(type==='flag'?flag||sitesFor(s,...chunkAt(x,y)):!flag)return type==='flag'?'Flags must stand on neutral, unclaimed land.':'Raise a flag to claim this chunk first.';
@@ -1134,7 +1144,7 @@ function plotSiteError(s,p,type,x,y,project=null){
  const checkTile=(i,j)=>{
   const territory=s.directed&&sector(s,i+.5,j+.5);
   if(territory&&!canBuildProperty(s,p,s.buildings[territory]))return 'Keep the full foundation clear of rival territory.';
-  if(wetPlacementTile(s,i,j)||terrain(s,i,j)==='peak'||roadAt(s,i,j))return 'Pick ground clear of water, peaks, and roads.';
+  if(terrain(s,i,j)==='peak'||roadAt(s,i,j))return 'Pick ground clear of water, peaks, and roads.';
   if(['tree','stump','sapling'].includes(nodeAt(s,i,j)))return 'Cut the trees and uproot their stumps before placing this building.';
   return null;
  };
@@ -1162,7 +1172,7 @@ const clearanceGap=.46;
 function clearSurface(s,q,room=null,floor=0){
  if(!Number.isFinite(q.x+q.y)||blocked(s,q.x,q.y))return false;
  const inside=roomAt(s,q.x,q.y);
- if(!room)return !inside&&!wetPlacementTile(s,Math.floor(q.x),Math.floor(q.y))&&terrain(s,Math.floor(q.x),Math.floor(q.y))!=='peak';
+ if(!room)return !inside&&!foundationWaterAt(s,Math.floor(q.x),Math.floor(q.y))&&terrain(s,Math.floor(q.x),Math.floor(q.y))!=='peak';
  if(inside?.id!==room.id)return false;
  const here=roomLocal(room,q.x,q.y),plan=houseSpec(s,room),screen=plan?.screen;
  if(screen&&Math.abs(here.u-screen.u)<.10&&here.v>screen.v0-.03&&here.v<screen.v1+.03)return false;
@@ -1751,12 +1761,40 @@ function stakeConstruction(s,p,job,cost){
  const sponsor=job.flag?propertyOwner(s,s.buildings[job.flag]):null;
  sites[id]={...job,id,role:sponsor??p.role,materials:s.retribution?{}:{...cost},required:{...cost},labor:structureLabor(job.type),work:0,
   state:s.retribution&&count(cost)?'Awaiting materials':'Waiting for labor'};
- noteWorld(s,'construction.staked',{site:id,town:job.flag,type:job.type,upgrade:job.target??null});
+ bumpMap(s);noteWorld(s,'construction.staked',{site:id,town:job.flag,type:job.type,upgrade:job.target??null});
  return null;
 }
 function clearConstruction(s,job){
- const n=s.people[job.worker];if(n?.construction===job.id)delete n.construction;
- delete s.construction[job.id];
+ const n=s.people[job.worker];
+ if(n?.construction===job.id)delete n.construction;
+ if(n?.workApproachId===job.id){delete n.workApproach;delete n.workApproachId;delete n.workApproachAt;}
+ delete s.construction[job.id];bumpMap(s);
+}
+function cancelBuildingSite(s,j){
+ // Cancellation releases the lot regardless of the weather. Recover exactly
+ // the delivered and in-transit cargo, never the unfilled order.
+ const recover=(where,cargo,flag)=>{
+  if(!count(cargo))return false;
+  const owner={...where,role:j.role};
+  if(!depositDrop(s,owner,cargo,flag)){
+   // No dry landing is reachable. Keep a sealed pile where the cargo
+   // already was. It remains retrievable, even while the area is wet.
+   const id=next(s,'d');
+   s.drops[id]={id,x:where.x,y:where.y,pack:bags(cargo),flag,reserved:null,ownerRole:j.role,
+    ...(where.inside?{inside:where.inside,...(houseLevel(where)?{houseHeight:houseLevel(where)}:{})}:{})};
+  }
+  return true;
+ };
+ const onSite=recover(j,j.materials??{},j.flag);
+ const carrier=j.haul&&(s.people[j.haul.courier]??s.foes[j.haul.courier]??j);
+ const inTransit=carrier&&recover(carrier,j.haul.bag??{},j.flag);
+ clearConstruction(s,j);noteWorld(s,'construction.cancelled',{site:j.id,town:j.flag,type:j.type});
+ return inTransit?'Construction cancelled. Recover the materials near the site or their carrier.':onSite?'Construction cancelled. Recover the materials near the site.':'Construction cancelled. The site is clear.';
+}
+function constructionWaterPause(s,j){
+ const reason=buildingWaterError(s,j.x,j.y,j.radius);
+ if(reason){j.state=reason;return true;}
+ return false;
 }
 function upgradeStructure(s,p,b,project=null){
  if(!canBuildProperty(s,p,b))
@@ -1768,7 +1806,7 @@ function upgradeStructure(s,p,b,project=null){
  if(s.directed){
   const foundation=foundationFootprint(s,b.x,b.y,def[2]);
   if(!foundation.flat)return foundationAdvice(foundation);
-  if(wetBuildingFootprint(s,b.x,b.y,def[2]))return 'Drain or fill wet ground before expanding this foundation.';
+  const water=buildingWaterError(s,b.x,b.y,def[2]);if(water)return water;
  }
  if(s.directed&&s.settlementGen>=3){const reason=buildObstruction(s,b.x,b.y,def[2]*1.09+.85,b.id);if(reason)return reason;}
  const cost=realmCost(s,def[1],'constructionCost');
@@ -2021,6 +2059,7 @@ function deliveryConstructionTick(s,dt,active){
   }
   const hero=heroes.find(h=>canBuildSite(s,h,j.id)&&nearSiteWork(s,h,j,Math.max(2,j.radius+.55)));
   const worker=n&&moveWorkHand(s,n,j,j,dt);
+  if((hero||worker||j.work>=j.labor)&&constructionWaterPause(s,j))continue;
   j.state=hero||worker?'Building':n?'Builder on the way':'Ready · stand at the site to build';
   if(hero||worker)j.work=Math.min(j.labor,j.work+dt*option(s,'workSpeed'));
   if(j.work<j.labor)continue;
@@ -2083,6 +2122,7 @@ function constructionTick(s,dt,active){
   if(n&&citizenTalking(s,n))continue;
   if(n&&distance(n,job)>1.55)walk(s,n,job,dt,2.55);
   const resident=n&&distance(n,job)<=1.55;
+  if((hero||resident||job.work>=job.labor)&&constructionWaterPause(s,job))continue;
   job.state=hero||resident?'Building':n?'Worker on the way':'Waiting for labor';
   if(hero||resident)job.work=Math.min(job.labor,job.work+dt*option(s,'workSpeed')*(Number(hero)+Number(!!resident)));
   if(job.work<job.labor)continue;
@@ -3494,6 +3534,7 @@ function battleStep(s,n,to,dt,pace){
  if(distance(n,to)>.16)walk(s,n,to,dt,pace);
 }
 function fallBackBattle(s,n,w,threats,dt,trigger=true){
+ if(s.goblinBands===1&&n.goblinResolve?.holdsUntil>s.time&&!n.goblinFear){delete n.battleRetreat;return false;}
  const old=n.battleRetreat,ratio=battleHealth(s,n),nerve=battleNerve(s,n);
  if(!old&&(!trigger||!nerve||ratio>nerve||!threats.length))return false;
  if(old&&ratio>=.73){delete n.battleRetreat;return false;}
@@ -4002,6 +4043,31 @@ function oozeTick(s,e,dt){
  }
  if(e.wanderGoal&&(s.time>=e.wanderLimit||walk(s,e,e.wanderGoal,dt,type.speed)))delete e.wanderGoal;
 }
+const FORAGER_BAND_SIZE=6;
+const goblinAttrition=initial=>Math.max(2,Math.ceil(initial/3));
+const goblinForager=(n,band)=>n.bandJob==='forager'||n.orcJob==='forager'||band?.foragers?.includes(n.id);
+function goblinForagerMorale(s,n,nearby,band){
+ if(!goblinForager(n,band))return 0;
+ const group=n.camp?'camp:'+n.camp:n.bandId?'band:'+n.bandId:null;
+ if(!group)return 0;
+ const together=o=>n.camp?o.camp===n.camp:o.bandId===n.bandId;
+ const peers=nearby.filter(o=>o!==n&&o.creature&&alive(o)&&together(o)&&
+  distance(n,o)<=8.5&&inSameSpace(s,n,o)&&warbandAllies(s,n,o));
+ let record=n.goblinResolve;
+ if(record?.group!==group||record.until<s.time){
+  if(peers.length+1<FORAGER_BAND_SIZE){delete n.goblinResolve;return 0;}
+  record=n.goblinResolve={group,roster:[n.id,...peers.map(o=>o.id)].slice(0,20)};
+ }
+ record.until=s.time+12;
+ // Count the original companions who actually fell. A scout briefly
+ // circling out of range is not a casualty.
+ const losses=record.roster.reduce((n,id)=>n+Number(!alive(s.foes[id])),0);
+ record.holdsUntil=0;
+ if(losses>=goblinAttrition(record.roster.length))return -1;
+ if(peers.length<2)return 0; // separated from the protective group
+ record.holdsUntil=s.time+.45;
+ return 1;
+}
 function goblinCaution(s,n,foes,dt,noticed){
  if(s.goblinBands!==1||smartHostileKin(n)!=='Goblin'||!n.goblinFear&&!noticed)return false;
  const old=n.goblinFear,band=s.hostileBands?.[n.bandId],mixed=band?.mixed||band?.kind==='orc'||s.director?.towns[n.camp]?.warKind==='Orc';
@@ -4012,7 +4078,9 @@ function goblinCaution(s,n,foes,dt,noticed){
   (n.bandId?o.bandId===n.bandId:n.camp&&o.camp===n.camp)).length:0;
  const pressured=fighters?.length>=Math.max(2,Math.ceil((allies+1)*(mixed?1.85:1.38)));
  const fleeingRaid=band?.harass?.phase==='withdraw';
- if(!old&&!(range<8.2&&(ratio<=(mixed?.50:.63)||pressured||fleeingRaid)))return false;
+ const resolve=threat?goblinForagerMorale(s,n,foes,band):0;
+ if(resolve>0&&!fleeingRaid){delete n.goblinFear;delete n.battleRetreat;return false;}
+ if(!old&&!(range<8.2&&(resolve<0||ratio<=(mixed?.50:.63)||pressured||fleeingRaid)))return false;
  const panic=n.goblinFear??={safeAt:s.time+4.5,repath:0};
  delete n.battleRally;delete n.battleRetreat;
  if(range<7.1){
@@ -4064,7 +4132,10 @@ function goblinRaidAudit(s){
     }
     continue;
    }
-   if(!alive(flag)||live.length<r.initial||live.some(n=>n.goblinFear)||r.until<=s.time){retreat('the band would not risk staying');continue;}
+   const losses=r.initial-live.length;
+   const large=r.cohesive??(r.initial>=FORAGER_BAND_SIZE&&live.some(n=>goblinForager(n,band)));
+   const shaken=large?losses>=goblinAttrition(r.initial):losses>0||live.some(n=>n.goblinFear);
+   if(!alive(flag)||shaken||r.until<=s.time){retreat('the band would not risk staying');continue;}
    if(r.phase==='approach'){
     if(live.some(n=>distance(n,r.point)<3.4)){
      r.phase='skirmish';r.until=s.time+8;
@@ -4098,7 +4169,7 @@ function goblinRaidAudit(s){
   if(!point)continue;
   // Closed, isolated stock never moves. They must physically get to loose
   // supplies, and the band leaves the settlement banner untouched.
-  band.harass={flag:town.id,home,point,phase:'approach',initial:live.length,looted:0,until:s.time+32};allowed--;
+  band.harass={flag:town.id,home,point,phase:'approach',initial:live.length,cohesive:live.length>=FORAGER_BAND_SIZE&&live.some(n=>goblinForager(n,band)),looted:0,until:s.time+32};allowed--;
   noteWorld(s,'goblin.harass_departed',{band:band.id,town:town.id,members:live.length});
  }
 }
@@ -5837,10 +5908,8 @@ function applyRealmAction(s,role,a){
  case 'cancelConstruction':{
   const job=record(s.construction??{},a.id);
   if(!job||!canBuildSite(s,p,a.id)){err='Building permission is required to cancel this site.';break;}
-  if(distance(p,job)>3||p.inside&&p.inside!==job.target){err='Stand next to the construction site to cancel it.';break;}
-  if(!pendingHaul(s,job,job)){err='Clear dry ground where the builder is carrying the materials first.';break;}
-  if(!depositDrop(s,job,job.materials,job.flag)&&count(job.materials)){err='The site is flooded. Drain it or clear nearby dry ground before recovering its materials.';break;}clearConstruction(s,job);
-  dialogue=msg(true,'Construction cancelled. Recover the reserved materials at the site.');break;
+  if(distance(p,job)>Math.max(3,job.radius+.7)||p.inside&&p.inside!==job.target){err='Stand next to the construction site to cancel it.';break;}
+  dialogue=msg(true,cancelBuildingSite(s,job));break;
  }
  case 'gather':{
   if(!packRoom(s,p,'wood'))return packFull();

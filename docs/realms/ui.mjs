@@ -1524,7 +1524,7 @@ function worldLedger(){
 function summary(){
  const camps=buildingsOf(s,'flag').filter(x=>!x.generated);
  const pending=Object.values(s.construction??{}).filter(q=>q.role===role);
- const queue=pending.length?'<h3>Construction</h3>'+pending.map(q=>'<div class="row"><span>'+esc(display(q.type))+' · '+Math.floor(q.work/q.labor*100)+'% <small>'+esc(q.state)+'</small></span>'+
+ const queue=pending.length?'<h3>Construction</h3>'+pending.map(q=>'<div class="row"><span>'+esc(display(q.type))+' · '+(q.work>=q.labor?'Labor complete':Math.floor(q.work/q.labor*100)+'% labor')+' <small>'+esc(q.state)+'</small></span>'+
   button('View site',{act:'viewConstruction',id:q.id})+' '+button('Walk there',{act:'goto',x:q.x,y:q.y})+'</div>').join(''):'';
  const names=camps.map(b=>'<h3>'+esc(s.founding)+' · Banner '+b.id+'</h3><p>'+
    Object.values(s.people).filter(n=>n.settled&&!n.party&&n.flag===b.id&&n.hp>0).length+' residents · '+
@@ -1861,7 +1861,7 @@ function body(){
   const q=s.retribution?workSite(s,context):s.construction?.[context];
   if(s.retribution){
    const owner=q?.kind==='building'?s.construction[context]?.role:s.buildings[q?.flag]?.generated?0:s.buildings[q?.flag]?.owner??2;
-   out=q?'<p><b>'+esc(q.label)+'</b> · '+Math.floor(q.work/q.labor*100)+'% labor · '+esc(q.state)+'</p>'+
+   out=q?'<p><b>'+esc(q.label)+'</b> · '+(q.kind==='building'&&q.work>=q.labor?'Labor complete · ':Math.floor(q.work/q.labor*100)+'% labor · ')+esc(q.state)+'</p>'+
     (q.kind==='road'?'<p>Segment '+(q.index+1)+' of '+q.total+'</p>':'')+
     '<p>Required: '+esc(showQty(q.required??q.materials))+'<br>Delivered: '+esc(showQty(q.materials))+'</p>'+
     (q.autonomous?'<p>The town crew brings these supplies and builds on site.'+(q.need?' '+esc(q.need)+'.':'')+'</p>':
@@ -1869,7 +1869,7 @@ function body(){
     (canBuildSite(s,p,context)&&Object.keys(q.required??q.materials).length?button('Unload from my pack',{act:'deliverConstruction',id:context})+' ':'')+
     (canBuildSite(s,p,context)?button(q.kind==='road'?'Cancel remaining segments':'Cancel site',{act:q.kind==='road'?'cancelRoad':'cancelConstruction',id:context}):''):
     '<p>No pending work remains at this site.</p>';
-  }else out=q?'<p><b>'+esc(display(q.type))+'</b> · '+Math.floor(q.work/q.labor*100)+'% · '+esc(q.state)+'</p><p>Materials on site: '+esc(showQty(q.materials))+'. Stand within reach to work, or leave the site to an available resident.</p>'+
+  }else out=q?'<p><b>'+esc(display(q.type))+'</b> · '+(q.work>=q.labor?'Labor complete · ':Math.floor(q.work/q.labor*100)+'% labor · ')+esc(q.state)+'</p><p>Materials on site: '+esc(showQty(q.materials))+'. Stand within reach to work, or leave the site to an available resident.</p>'+
    (canBuildSite(s,p,q.id)?button('Cancel and drop materials',{act:'cancelConstruction',id:q.id}):''):'<p>No pending work remains at this site.</p>';
  }
  if(which==='foundFaction'){
