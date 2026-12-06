@@ -193,6 +193,7 @@ function receive(v,a={}){
   else if(a.action!=='status')hint(v.error||'Network request failed.');
   return false;
  }
+ const sightRuleWasVisible=maySeeSightRule();
  if(v.party)party=v.party;
  if(v.world||v.patch){
   const wasResting=!!me().rest;
@@ -243,6 +244,7 @@ function receive(v,a={}){
    if(!me().goal&&a.action==='move'&&!v.result?.ok)clickPrediction=null;
   }
  }
+ if(dialogContext?.which==='gameOptions'&&sightRuleWasVisible!==maySeeSightRule())body();
  if(Array.isArray(v.speech))receiveNearbySpeech(v.speech);
  if(v.socialView){
   s.socialView=v.socialView;socialPeers=v.socialPeers??{};
@@ -1624,9 +1626,15 @@ function localResident(n,qs,p){
 function mayEditGameRules(){
  return !mode?SELF||OFFLINE:mode==='solo'||SELF&&role===2&&party.host;
 }
+function maySeeSightRule(){
+ return mayEditGameRules()||mode==='live'&&(party.host===true||party.permissions?.length>0);
+}
 function gameOptionsPanel(){
  const source=mode?s:{calendar:{version:1,anchor:30,pace:5},options:get(OPTIONS_KEY)??{}},edit=mayEditGameRules(),groups={};
- for(const [key,f] of Object.entries(REALM_OPTIONS))(groups[f.group]??=[]).push([key,f]);
+ for(const [key,f] of Object.entries(REALM_OPTIONS)){
+  if(key==='fogRadius'&&!maySeeSightRule())continue;
+  (groups[f.group]??=[]).push([key,f]);
+ }
  const readouts=Object.entries(groups).map(([name,fields],i)=>{
   const opened=dialogContext.optionGroups?dialogContext.optionGroups.has(name):i===0;
   return '<details data-option-group="'+esc(name)+'"'+(opened?' open':'')+'><summary>'+esc(name)+' · '+fields.length+'</summary>'+

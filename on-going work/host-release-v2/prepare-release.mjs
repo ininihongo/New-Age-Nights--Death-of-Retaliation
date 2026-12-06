@@ -23,6 +23,10 @@ if(mode==='test'){
  if(sum!==c.sha256)throw Error('Source archive checksum does not match.');
  execFileSync('unzip',['-q',zip,'-d',temp],{stdio:'inherit'});
  execFileSync(process.execPath,[join(app,'worker','local-host.mjs'),'--validate-release'],{cwd:app,stdio:'inherit',timeout:15000});
+ if(c.sequence>=100){
+  const test=join(root,'on-going work','099-sight-rule-permissions','test-sight-rule.mjs');
+  execFileSync(process.execPath,[test,join(root,'docs','realms'),join(app,'public','realms')],{cwd:app,stdio:'inherit',timeout:15000});
+ }
  if(c.sequence>=99){
   // The signed host serves an explicit asset manifest, not every public file.
   // Do not sign a build whose lobby imports an unserved render dependency.
