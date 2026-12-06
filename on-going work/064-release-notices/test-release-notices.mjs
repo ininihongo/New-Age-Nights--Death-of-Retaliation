@@ -12,7 +12,7 @@ assert.equal(NOTICE_MS,5000);
 const history=JSON.parse(read(join(pages,'patch-history.json')));
 assert.equal(history.version,Number(seq),'publish the patch history for the exact release, not a previous one');
 assert.deepEqual(validateReleaseNotice(history),history);
-assert(!validateReleaseNotice({version:99,patches:history.patches}),'must supply the latest release notes');
+assert(!validateReleaseNotice({version:history.version+1,patches:history.patches}),'must supply the latest release notes');
 assert(!validateReleaseNotice({...history,patches:[history.patches[0],...history.patches]}),'no duplicate versions');
 assert(!validateReleaseNotice({...history,patches:[{version:history.version,title:'z'.repeat(200),bullets:['ok']}]}),'bounds text size');
 assert.equal(releaseRowState(64,64,65),'outdated');
